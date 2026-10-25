@@ -25,6 +25,10 @@
 
 #include "tintin.h"
 
+// ttv3 patch: identifies the build that frees loop tokens left BROKEN by an early exit.
+
+__attribute__((used)) static const char ttv3_patch_marker_token[] = "TTV3-PATCH token-free 1";
+
 extern struct command_type command_table[];
 
 struct scriptnode
@@ -432,9 +436,16 @@ void deltoken(struct scriptroot *root, struct scriptnode *token)
 			free(token->regex);
 			break;
 
+		// ttv3 patch: parse_script() marks a loop BROKEN (type++) on its last iteration and on #BREAK,
+		// and unmarks it at the end of the body. A #RETURN leaves the body first, so the token can
+		// still be BROKEN here; its data must be freed all the same.
+
 		case TOKEN_TYPE_LOOP:
+		case TOKEN_TYPE_BROKEN_LOOP:
 		case TOKEN_TYPE_FOREACH:
+		case TOKEN_TYPE_BROKEN_FOREACH:
 		case TOKEN_TYPE_PARSE:
+		case TOKEN_TYPE_BROKEN_PARSE:
 		case TOKEN_TYPE_SWITCH:
 			free(token->data->cpy);
 			free(token->data->hlt);
