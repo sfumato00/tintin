@@ -25,6 +25,10 @@
 
 #include "tintin.h"
 
+// ttv3 patch: identifies the build that does not replay a stale buffer on EOF.
+
+__attribute__((used)) static const char ttv3_patch_marker_eof[] = "TTV3-PATCH eof-replay 1";
+
 #include <sys/types.h>
 #include <sys/time.h>
 #include <fcntl.h>
@@ -414,7 +418,20 @@ void update_sessions(void)
 					{
 						if (read_buffer_mud(ses) == FALSE)
 						{
-							readmud(ses);
+							// ttv3 patch: on EOF process only the bytes read in this poll; the buffer
+							// of an earlier poll was already processed (its lines are cut in place).
+							// A tail still held back by the packet patch is flushed once, as a line,
+							// as the #SESSION DIED message would flush it (show.c).
+
+							if (gtd->mud_output_len)
+							{
+								readmud(ses);
+							}
+
+							if (ses->check_output)
+							{
+								process_more_output(ses, "", FALSE);
+							}
 
 							SET_BIT(ses->flags, SES_FLAG_LINKLOST);
 
