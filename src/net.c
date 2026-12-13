@@ -413,6 +413,8 @@ int read_buffer_mud(struct session *ses)
 
 __attribute__((used)) static const char ttv3_patch_marker_prompt[] = "TTV3-PATCH detect-prompt-copy 1";
 
+__attribute__((used)) static const char ttv3_patch_marker_line[] = "TTV3-PATCH prompt-whole-line 2";
+
 // Convert a copy, as upstream 2.02.62 (src/parse.c detect_prompt) does: the tail is converted
 // once, by process_more_output / readmud, whether or not it matches.
 
@@ -537,7 +539,15 @@ void readmud(struct session *ses)
 					{
 						if (ses->list[LIST_PROMPT]->list[0])
 						{
-							if (!detect_prompt(ses, line))
+							// ttv3 patch: test the whole held line (held tail + this read), so that ^ anchors
+							// at the start of the line, not at the start of the read. detect_prompt converts
+							// into a BUFFER_SIZE copy and GBK / BIG5 to UTF-8 grows 2 bytes into 3, so only
+							// a line shorter than BUFFER_SIZE / 2 is tested; a longer one is held as before.
+
+							char whole[BUFFER_SIZE / 2];
+							size_t held = strlen(ses->more_output), size = strlen(line);
+
+							if (held + size >= sizeof(whole) || (memcpy(whole, ses->more_output, held), memcpy(whole + held, line, size + 1), !detect_prompt(ses, whole)))
 							{
 								str_cat(&ses->more_output, line);
 								ses->check_output = gtd->utime + (ses->packet_patch ? ses->packet_patch : 500000ULL);
