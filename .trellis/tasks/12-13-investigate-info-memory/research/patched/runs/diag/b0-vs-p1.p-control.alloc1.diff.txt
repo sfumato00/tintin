@@ -1,0 +1,41 @@
+A: #INFO MEMORY: ALLOC SIZE: %d list_len 237 live 237 sum max 205032 sum len 4686
+B: #INFO MEMORY: ALLOC SIZE: %d list_len 237 live 237 sum max 205027 sum len 4675
+slot 3
+  A: (39, 8, '\x1b[0m\x1b[0m')
+  B: (39, 36, '\x1b[0m#INFO MEMORY: STACK  MAX: 32\x1b[0m')
+slot 5
+  A: (42, 41, '\x1b[0m#INFO MEMORY: STACK SIZE: 1800018\x1b[0m')
+  B: (42, 36, '\x1b[0m#INFO MEMORY: STACK  CAP: 18\x1b[0m')
+slot 7
+  A: (37, 36, '\x1b[0m#INFO MEMORY: STACK  MAX: 32\x1b[0m')
+  B: (37, 35, '\x1b[0m#INFO MEMORY: STACK  LEN: 5\x1b[0m')
+slot 9
+  A: (37, 36, '\x1b[0m#INFO MEMORY: STACK  CAP: 18\x1b[0m')
+  B: (37, 8, '\x1b[0m\x1b[0m')
+slot 31
+  A: (9, 8, '\x1b[0m\x1b[0m')
+  B: (36, 35, '\x1b[0m#INFO MEMORY: EMPTY  LEN: 0\x1b[0m')
+slot 33
+  A: (38, 37, '\x1b[0m#INFO MEMORY: DEBUG SIZE: 768\x1b[0m')
+  B: (34, 33, '\x1b[0m#INFO MEMORY: RELEASED: 0\x1b[0m')
+slot 35
+  A: (36, 35, '\x1b[0m#INFO MEMORY: DEBUG  MAX: 8\x1b[0m')
+  B: (35, 34, '\x1b[0m#INFO MEMORY: COMPACTED: 0\x1b[0m')
+slot 37
+  A: (36, 35, '\x1b[0m#INFO MEMORY: DEBUG  LEN: 3\x1b[0m')
+  B: (9, 8, '\x1b[0m\x1b[0m')
+slot 39
+  A: (79, 78, '\x1b[0m=== REPORT 1: same pass, after workload slot, before memory_update ===\x1b[0m')
+  B: (38, 37, '\x1b[0m#INFO MEMORY: DEBUG SIZE: 768\x1b[0m')
+slot 41
+  A: (42, 41, '\x1b[0m#INFO MEMORY: STACK SIZE: 1800018\x1b[0m')
+  B: (36, 35, '\x1b[0m#INFO MEMORY: DEBUG  MAX: 8\x1b[0m')
+slot 43
+  A: (37, 36, '\x1b[0m#INFO MEMORY: STACK  MAX: 32\x1b[0m')
+  B: (36, 35, '\x1b[0m#INFO MEMORY: DEBUG  LEN: 3\x1b[0m')
+slot 45
+  A: (37, 36, '\x1b[0m#INFO MEMORY: STACK  CAP: 18\x1b[0m')
+  B: (79, 78, '\x1b[0m=== REPORT 1: same pass, after workload slot, before memory_update ===\x1b[0m')
+slot 47
+  A: (36, 35, '\x1b[0m#INFO MEMORY: STACK  LEN: 5\x1b[0m')
+  B: (42, 41, '\x1b[0m#INFO MEMORY: STACK SIZE: 1800018\x1b[0m')

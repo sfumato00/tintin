@@ -1,0 +1,4 @@
+#nop chained.tin - like p-backtoback.tin, but the report is scheduled from the end of the burst body with a fresh clock.;
+#alias {mkloc} {#local {tmp} {%0}};
+#format {now} {%U};
+#delay {1} {#loop {1} {1000000} {cnt} {mkloc value $cnt};#format {now} {%U};#delay {1} {#echo {=== REPORT 2: chained +1s after body ===};#info memory;#end}};

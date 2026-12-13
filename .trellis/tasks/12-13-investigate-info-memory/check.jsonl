@@ -1,1 +1,2 @@
 {"file": ".trellis/tasks/12-13-investigate-info-memory/research/baseline.md", "reason": "Verify counter semantics and avoid attributing unconfirmed symptoms"}
+{"file": ".trellis/tasks/12-13-investigate-info-memory/research/findings.md", "reason": "Baseline numbers the patched results are compared with"}

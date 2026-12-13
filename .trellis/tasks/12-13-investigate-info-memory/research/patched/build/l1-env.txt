@@ -1,0 +1,10 @@
+Linux bced80e6fb88 6.12.76-linuxkit #1 SMP Thu Apr 30 11:19:05 UTC 2026 aarch64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+ldd (Debian GLIBC 2.36-9+deb12u15) 2.36
+ii  libpcre2-8-0:arm64 10.42-1+deb12u2         arm64        New Perl Compatible Regular Expression Library- 8 bit runtime files
+ii  zlib1g:arm64       1:1.2.13.dfsg-1+deb12u1 arm64        compression library - runtime
+Python 3.11.2

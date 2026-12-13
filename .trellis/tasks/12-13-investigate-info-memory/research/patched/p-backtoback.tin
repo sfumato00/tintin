@@ -1,0 +1,14 @@
+#nop p-backtoback.tin - the +1s delay body runs 1000000 calls (about 2 s), longer than the gap to the +2s delay.;
+#nop The clock is refreshed first, so the round 1 stale-clock effect (F1) is excluded. See predictions-addendum.md.;
+#nop Run offline in a terminal: tt++ -G p-backtoback.tin   (see patched/environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start ===};
+#info memory;
+
+#format {now} {%U};
+
+#delay {1} {#loop {1} {1000000} {cnt} {mkloc value $cnt};#echo {=== REPORT 1: +1s, same pass, after 1000000 calls ===};#info memory};
+#delay {2} {#echo {=== REPORT 2: +2s delay ===};#info memory};
+#delay {8} {#echo {=== REPORT 3: +8s, then #end ===};#info memory;#end};

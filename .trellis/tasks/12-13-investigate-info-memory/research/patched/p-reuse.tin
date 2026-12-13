@@ -1,0 +1,20 @@
+#nop p-reuse.tin - 5000 calls are released without compaction (empty slots stay in the list);
+#nop then 2000 calls reuse part of the empty slots, then 6000 calls use them all up and grow the list.;
+#nop Each reuse burst is reported in the same pass, before memory_update, and again after cleanup.;
+#nop Run offline in a terminal: tt++ -G p-reuse.tin   (see patched/environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start ===};
+#info memory;
+
+#loop {1} {5000} {cnt} {mkloc value $cnt};
+
+#echo {=== REPORT 1: same pass, after 5000 calls, before memory_update ===};
+#info memory;
+
+#format {now} {%U};
+
+#delay {1} {#echo {=== REPORT 2: +1s, after cleanup ===};#info memory;#loop {1} {2000} {cnt} {mkloc value $cnt};#echo {=== REPORT 3: +1s, same pass, after 2000 reuse calls ===};#info memory};
+#delay {2} {#echo {=== REPORT 4: +2s, after cleanup of the 2000 calls ===};#info memory;#loop {1} {6000} {cnt} {mkloc value $cnt};#echo {=== REPORT 5: +2s, same pass, after 6000 reuse calls ===};#info memory};
+#delay {3} {#echo {=== REPORT 6: +3s, after cleanup of the 6000 calls, then #end ===};#info memory;#end};

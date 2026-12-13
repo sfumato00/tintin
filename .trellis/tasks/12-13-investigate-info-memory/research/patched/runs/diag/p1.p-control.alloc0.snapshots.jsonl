@@ -1,0 +1,238 @@
+{"format": "#INFO MEMORY: ALLOC SIZE: %d", "occurrence": 0, "list_len": 237}
+{"slot": 0, "max": 100001, "len": 0, "flags": 2, "text": ""}
+{"slot": 1, "max": 100001, "len": 0, "flags": 2, "text": ""}
+{"slot": 2, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 3, "max": 39, "len": 38, "flags": 2, "text": "\u001b[0m=== REPORT 0: script start ===\u001b[0m"}
+{"slot": 4, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 5, "max": 42, "len": 41, "flags": 2, "text": "\u001b[0m#INFO MEMORY: STACK SIZE: 1800018\u001b[0m"}
+{"slot": 6, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 7, "max": 37, "len": 36, "flags": 2, "text": "\u001b[0m#INFO MEMORY: STACK  MAX: 32\u001b[0m"}
+{"slot": 8, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 9, "max": 37, "len": 36, "flags": 2, "text": "\u001b[0m#INFO MEMORY: STACK  CAP: 18\u001b[0m"}
+{"slot": 10, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 11, "max": 36, "len": 35, "flags": 2, "text": "\u001b[0m#INFO MEMORY: STACK  LEN: 5\u001b[0m"}
+{"slot": 12, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 13, "max": 9, "len": 8, "flags": 2, "text": "\u001b[0m\u001b[0m"}
+{"slot": 14, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 15, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 16, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 17, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 18, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 19, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 20, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 21, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 22, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 23, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 24, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 25, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 26, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 27, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 28, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 29, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 30, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 31, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 32, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 33, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 34, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 35, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 36, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 37, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 38, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 39, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 40, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 41, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 42, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 43, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 44, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 45, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 46, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 47, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 48, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 49, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 50, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 51, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 52, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 53, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 54, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 55, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 56, "max": 43, "len": 0, "flags": 2, "text": ""}
+{"slot": 57, "max": 12, "len": 11, "flags": 2, "text": "BUFFER SIZE"}
+{"slot": 58, "max": 6, "len": 5, "flags": 2, "text": "10000"}
+{"slot": 59, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 60, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 61, "max": 11, "len": 10, "flags": 2, "text": "COLOR MODE"}
+{"slot": 62, "max": 5, "len": 4, "flags": 2, "text": "TRUE"}
+{"slot": 63, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 64, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 65, "max": 12, "len": 11, "flags": 2, "text": "COLOR PATCH"}
+{"slot": 66, "max": 4, "len": 3, "flags": 2, "text": "OFF"}
+{"slot": 67, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 68, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 69, "max": 14, "len": 13, "flags": 2, "text": "COMMAND COLOR"}
+{"slot": 70, "max": 9, "len": 8, "flags": 2, "text": "\\e[0;37m"}
+{"slot": 71, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 72, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 73, "max": 13, "len": 12, "flags": 2, "text": "COMMAND ECHO"}
+{"slot": 74, "max": 3, "len": 2, "flags": 2, "text": "ON"}
+{"slot": 75, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 76, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 77, "max": 8, "len": 7, "flags": 2, "text": "COMPACT"}
+{"slot": 78, "max": 4, "len": 3, "flags": 2, "text": "OFF"}
+{"slot": 79, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 80, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 81, "max": 8, "len": 7, "flags": 2, "text": "CHARSET"}
+{"slot": 82, "max": 6, "len": 5, "flags": 2, "text": "UTF-8"}
+{"slot": 83, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 84, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 85, "max": 13, "len": 12, "flags": 2, "text": "HISTORY SIZE"}
+{"slot": 86, "max": 5, "len": 4, "flags": 2, "text": "1000"}
+{"slot": 87, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 88, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 89, "max": 9, "len": 8, "flags": 2, "text": "LOG MODE"}
+{"slot": 90, "max": 4, "len": 3, "flags": 2, "text": "RAW"}
+{"slot": 91, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 92, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 93, "max": 6, "len": 5, "flags": 2, "text": "MOUSE"}
+{"slot": 94, "max": 4, "len": 3, "flags": 2, "text": "OFF"}
+{"slot": 95, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 96, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 97, "max": 13, "len": 12, "flags": 2, "text": "PACKET PATCH"}
+{"slot": 98, "max": 9, "len": 8, "flags": 2, "text": "AUTO OFF"}
+{"slot": 99, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 100, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 101, "max": 12, "len": 11, "flags": 2, "text": "REPEAT CHAR"}
+{"slot": 102, "max": 2, "len": 1, "flags": 2, "text": "!"}
+{"slot": 103, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 104, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 105, "max": 13, "len": 12, "flags": 2, "text": "REPEAT ENTER"}
+{"slot": 106, "max": 4, "len": 3, "flags": 2, "text": "OFF"}
+{"slot": 107, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 108, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 109, "max": 14, "len": 13, "flags": 2, "text": "SCREEN READER"}
+{"slot": 110, "max": 4, "len": 3, "flags": 2, "text": "OFF"}
+{"slot": 111, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 112, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 113, "max": 12, "len": 11, "flags": 2, "text": "SCROLL LOCK"}
+{"slot": 114, "max": 3, "len": 2, "flags": 2, "text": "ON"}
+{"slot": 115, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 116, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 117, "max": 10, "len": 9, "flags": 2, "text": "SPEEDWALK"}
+{"slot": 118, "max": 4, "len": 3, "flags": 2, "text": "OFF"}
+{"slot": 119, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 120, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 121, "max": 7, "len": 6, "flags": 2, "text": "TELNET"}
+{"slot": 122, "max": 3, "len": 2, "flags": 2, "text": "ON"}
+{"slot": 123, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 124, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 125, "max": 9, "len": 8, "flags": 2, "text": "VERBATIM"}
+{"slot": 126, "max": 4, "len": 3, "flags": 2, "text": "OFF"}
+{"slot": 127, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 128, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 129, "max": 14, "len": 13, "flags": 2, "text": "VERBATIM CHAR"}
+{"slot": 130, "max": 2, "len": 1, "flags": 2, "text": "\\"}
+{"slot": 131, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 132, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 133, "max": 8, "len": 7, "flags": 2, "text": "VERBOSE"}
+{"slot": 134, "max": 4, "len": 3, "flags": 2, "text": "OFF"}
+{"slot": 135, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 136, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 137, "max": 9, "len": 8, "flags": 2, "text": "WORDWRAP"}
+{"slot": 138, "max": 3, "len": 2, "flags": 2, "text": "ON"}
+{"slot": 139, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 140, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 141, "max": 2, "len": 1, "flags": 2, "text": "n"}
+{"slot": 142, "max": 2, "len": 1, "flags": 2, "text": "s"}
+{"slot": 143, "max": 2, "len": 1, "flags": 2, "text": "1"}
+{"slot": 144, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 145, "max": 2, "len": 1, "flags": 2, "text": "e"}
+{"slot": 146, "max": 2, "len": 1, "flags": 2, "text": "w"}
+{"slot": 147, "max": 2, "len": 1, "flags": 2, "text": "2"}
+{"slot": 148, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 149, "max": 2, "len": 1, "flags": 2, "text": "s"}
+{"slot": 150, "max": 2, "len": 1, "flags": 2, "text": "n"}
+{"slot": 151, "max": 2, "len": 1, "flags": 2, "text": "4"}
+{"slot": 152, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 153, "max": 2, "len": 1, "flags": 2, "text": "w"}
+{"slot": 154, "max": 2, "len": 1, "flags": 2, "text": "e"}
+{"slot": 155, "max": 2, "len": 1, "flags": 2, "text": "8"}
+{"slot": 156, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 157, "max": 2, "len": 1, "flags": 2, "text": "u"}
+{"slot": 158, "max": 2, "len": 1, "flags": 2, "text": "d"}
+{"slot": 159, "max": 3, "len": 2, "flags": 2, "text": "16"}
+{"slot": 160, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 161, "max": 2, "len": 1, "flags": 2, "text": "d"}
+{"slot": 162, "max": 2, "len": 1, "flags": 2, "text": "u"}
+{"slot": 163, "max": 3, "len": 2, "flags": 2, "text": "32"}
+{"slot": 164, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 165, "max": 3, "len": 2, "flags": 2, "text": "ne"}
+{"slot": 166, "max": 3, "len": 2, "flags": 2, "text": "sw"}
+{"slot": 167, "max": 2, "len": 1, "flags": 2, "text": "3"}
+{"slot": 168, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 169, "max": 3, "len": 2, "flags": 2, "text": "nw"}
+{"slot": 170, "max": 3, "len": 2, "flags": 2, "text": "se"}
+{"slot": 171, "max": 2, "len": 1, "flags": 2, "text": "9"}
+{"slot": 172, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 173, "max": 3, "len": 2, "flags": 2, "text": "se"}
+{"slot": 174, "max": 3, "len": 2, "flags": 2, "text": "nw"}
+{"slot": 175, "max": 2, "len": 1, "flags": 2, "text": "6"}
+{"slot": 176, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 177, "max": 3, "len": 2, "flags": 2, "text": "sw"}
+{"slot": 178, "max": 3, "len": 2, "flags": 2, "text": "ne"}
+{"slot": 179, "max": 3, "len": 2, "flags": 2, "text": "12"}
+{"slot": 180, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 181, "max": 15, "len": 14, "flags": 2, "text": "tte_reload_nop"}
+{"slot": 182, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 183, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 184, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 185, "max": 7, "len": 6, "flags": 2, "text": "reload"}
+{"slot": 186, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 187, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 188, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 189, "max": 13, "len": 12, "flags": 2, "text": "tk_typed abc"}
+{"slot": 190, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 191, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 192, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 193, "max": 12, "len": 11, "flags": 2, "text": "fault_clear"}
+{"slot": 194, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 195, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 196, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 197, "max": 9, "len": 8, "flags": 2, "text": "conn sjc"}
+{"slot": 198, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 199, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 200, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 201, "max": 13, "len": 12, "flags": 2, "text": "conn jiazhen"}
+{"slot": 202, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 203, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 204, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 205, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 206, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 207, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 208, "max": 1, "len": 0, "flags": 2, "text": ""}
+{"slot": 209, "max": 9, "len": 8, "flags": 2, "text": "RetroMUD"}
+{"slot": 210, "max": 168, "len": 167, "flags": 2, "text": "RetroMUD features over 100 levels of play, a huge array of character advancement\noptions, and dozens of quests across six different worlds. It's like six games\nin one."}
+{"slot": 211, "max": 24, "len": 23, "flags": 2, "text": "http://www.retromud.org"}
+{"slot": 212, "max": 23, "len": 22, "flags": 2, "text": "rm 96.126.116.118 3000"}
+{"slot": 213, "max": 19, "len": 18, "flags": 2, "text": "New Worlds Ateraan"}
+{"slot": 214, "max": 592, "len": 591, "flags": 2, "text": "Ateraan is a world of Intensive Roleplaying offering many unique and powerful\nguilds, races, politics, religion, justice, economy, and a storyline that is\ndominantly player controlled and based on a n"}
+{"slot": 215, "max": 23, "len": 22, "flags": 2, "text": "http://www.ateraan.com"}
+{"slot": 216, "max": 21, "len": 20, "flags": 2, "text": "nwa ateraan.com 4002"}
+{"slot": 217, "max": 20, "len": 19, "flags": 2, "text": "Northern Crossroads"}
+{"slot": 218, "max": 582, "len": 581, "flags": 2, "text": "Northern Crossroads is a diverse world of blade wielders, assassins\nand magic users who use their powers together to seek out the darkest\ndungeons for hack'n'slash action. Decide between many classes,"}
+{"slot": 219, "max": 22, "len": 21, "flags": 2, "text": "https://www.ncmud.org"}
+{"slot": 220, "max": 18, "len": 17, "flags": 2, "text": "NC ncmud.org 9000"}
+{"slot": 221, "max": 13, "len": 12, "flags": 2, "text": "Kallisti MUD"}
+{"slot": 222, "max": 586, "len": 585, "flags": 2, "text": "One of the longest running, most feature rich MUDs in the world with decades\nof development. Kallisti boasts a massive original world, great atmosphere of\nplayers, excellent combat system including gr"}
+{"slot": 223, "max": 28, "len": 27, "flags": 2, "text": "https://www.KallistiMUD.com"}
+{"slot": 224, "max": 25, "len": 24, "flags": 2, "text": "LoK kallistimud.com 4000"}
+{"slot": 225, "max": 20, "len": 19, "flags": 2, "text": "Legends of Kallisti"}
+{"slot": 226, "max": 586, "len": 585, "flags": 2, "text": "One of the longest running, most feature rich MUDs in the world with decades\nof development. Kallisti boasts a massive original world, great atmosphere of\nplayers, excellent combat system including gr"}
+{"slot": 227, "max": 30, "len": 29, "flags": 2, "text": "https://legendsofkallisti.com"}
+{"slot": 228, "max": 31, "len": 30, "flags": 2, "text": "LoK legendsofkallisti.com 4000"}
+{"slot": 229, "max": 15, "len": 14, "flags": 2, "text": "Carrion Fields"}
+{"slot": 230, "max": 630, "len": 629, "flags": 2, "text": "Carrion Fields blends high-caliber roleplay with complex, hardcore\nplayer-vs-player combat and has been running continuously, 100% free, for \nover 30 years.  Choose from among 22 races, 17 highly cust"}
+{"slot": 231, "max": 25, "len": 24, "flags": 2, "text": "http://carrionfields.net"}
+{"slot": 232, "max": 26, "len": 25, "flags": 2, "text": "cf carrionfields.net 4449"}
+{"slot": 233, "max": 6, "len": 5, "flags": 2, "text": "mkloc"}
+{"slot": 234, "max": 18, "len": 17, "flags": 2, "text": "#local {tmp} {%0}"}
+{"slot": 235, "max": 2, "len": 1, "flags": 2, "text": "5"}
+{"slot": 236, "max": 1, "len": 0, "flags": 2, "text": ""}

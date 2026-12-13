@@ -1,0 +1,12 @@
+(lldb) target create "/private/tmp/claude-501/s/644343818457/scratchpad/p1/src/tt++"
+Current executable set to '/private/tmp/claude-501/s/644343818457/scratchpad/p1/src/tt++' (arm64).
+(lldb) command script import /Users/l/repos/tlbb/tintin-fork/.trellis/tasks/12-13-investigate-info-memory/research/patched/lldb_dump.py
+(lldb) settings set target.env-vars TERM=xterm
+(lldb) breakpoint set -n tintin_printf2 -K false
+Breakpoint 1: where = tt++`tintin_printf2, address = 0x0000000100077c84
+(lldb) breakpoint command add -F lldb_dump.on_tintin_printf2 1
+(lldb) process launch -i /dev/ttys004 -o /dev/ttys004 -e /dev/ttys004 -- -G /Users/l/repos/tlbb/tintin-fork/.trellis/tasks/12-13-investigate-info-memory/research/patched/p-burst.tin
+Process 89579 launched: '/private/tmp/claude-501/s/644343818457/scratchpad/p1/src/tt++' (arm64)
+Process 89579 exited with status = 0 (0x00000000)
+(lldb) process status
+Process 89579 exited with status = 0 (0x00000000) 

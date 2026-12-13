@@ -1,0 +1,139 @@
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c files.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c help.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c trigger.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c input.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c main.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c misc.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c net.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c parse.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c debug.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c update.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c history.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c vt102.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c terminal.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c text.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c memory.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c math.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c split.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c system.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c mapper.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c tables.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c buffer.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c event.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c tokenize.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c chat.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c utf8.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c banner.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c list.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c forkpty.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c utils.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c line.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c data.c
+data.c:1660:28: warning: variable 'max' set but not used [-Wunused-but-set-variable]
+ 1660 |                                         long long quan, used, max;
+      |                                                               ^
+1 warning generated.
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c variable.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c msdp.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c port.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c scan.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c telopt_client.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c screen.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c cursor.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c nest.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c show.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c mccp.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c telopt_server.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c draw.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c log.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c path.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c session.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c class.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c config.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c ssl.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c regex.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c substitute.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c daemon.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c dict.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c sort.c
+In file included from sort.c:100:
+./quadsort.h:316:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  316 |                         if ((v1 = cmp(pta + 0, pta + 1) > 0) | (v2 = cmp(pta + 2, pta + 3) > 0) | (v3 = cmp(pta + 4, pta + 5) > 0) | (v4 = cmp(pta + 6, pta + 7) > 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                                    ||
+./quadsort.h:316:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:316:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  316 |                         if ((v1 = cmp(pta + 0, pta + 1) > 0) | (v2 = cmp(pta + 2, pta + 3) > 0) | (v3 = cmp(pta + 4, pta + 5) > 0) | (v4 = cmp(pta + 6, pta + 7) > 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                 ||
+./quadsort.h:316:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:316:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  316 |                         if ((v1 = cmp(pta + 0, pta + 1) > 0) | (v2 = cmp(pta + 2, pta + 3) > 0) | (v3 = cmp(pta + 4, pta + 5) > 0) | (v4 = cmp(pta + 6, pta + 7) > 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                              ||
+./quadsort.h:316:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:341:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  341 |                         if ((v1 = cmp(pta + 0, pta + 1) <= 0) | (v2 = cmp(pta + 2, pta + 3) <= 0) | (v3 = cmp(pta + 4, pta + 5) <= 0) | (v4 = cmp(pta + 6, pta + 7) <= 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                                       ||
+./quadsort.h:341:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:341:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  341 |                         if ((v1 = cmp(pta + 0, pta + 1) <= 0) | (v2 = cmp(pta + 2, pta + 3) <= 0) | (v3 = cmp(pta + 4, pta + 5) <= 0) | (v4 = cmp(pta + 6, pta + 7) <= 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                   ||
+./quadsort.h:341:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:341:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  341 |                         if ((v1 = cmp(pta + 0, pta + 1) <= 0) | (v2 = cmp(pta + 2, pta + 3) <= 0) | (v3 = cmp(pta + 4, pta + 5) <= 0) | (v4 = cmp(pta + 6, pta + 7) <= 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                               ||
+./quadsort.h:341:8: note: cast one or both operands to int to silence this warning
+In file included from sort.c:110:
+./quadsort.h:316:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  316 |                         if ((v1 = cmp(pta + 0, pta + 1) > 0) | (v2 = cmp(pta + 2, pta + 3) > 0) | (v3 = cmp(pta + 4, pta + 5) > 0) | (v4 = cmp(pta + 6, pta + 7) > 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                                    ||
+./quadsort.h:316:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:316:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  316 |                         if ((v1 = cmp(pta + 0, pta + 1) > 0) | (v2 = cmp(pta + 2, pta + 3) > 0) | (v3 = cmp(pta + 4, pta + 5) > 0) | (v4 = cmp(pta + 6, pta + 7) > 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                 ||
+./quadsort.h:316:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:316:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  316 |                         if ((v1 = cmp(pta + 0, pta + 1) > 0) | (v2 = cmp(pta + 2, pta + 3) > 0) | (v3 = cmp(pta + 4, pta + 5) > 0) | (v4 = cmp(pta + 6, pta + 7) > 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                              ||
+./quadsort.h:316:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:341:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  341 |                         if ((v1 = cmp(pta + 0, pta + 1) <= 0) | (v2 = cmp(pta + 2, pta + 3) <= 0) | (v3 = cmp(pta + 4, pta + 5) <= 0) | (v4 = cmp(pta + 6, pta + 7) <= 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                                       ||
+./quadsort.h:341:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:341:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  341 |                         if ((v1 = cmp(pta + 0, pta + 1) <= 0) | (v2 = cmp(pta + 2, pta + 3) <= 0) | (v3 = cmp(pta + 4, pta + 5) <= 0) | (v4 = cmp(pta + 6, pta + 7) <= 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                   ||
+./quadsort.h:341:8: note: cast one or both operands to int to silence this warning
+./quadsort.h:341:8: warning: use of bitwise '|' with boolean operands [-Wbitwise-instead-of-logical]
+  341 |                         if ((v1 = cmp(pta + 0, pta + 1) <= 0) | (v2 = cmp(pta + 2, pta + 3) <= 0) | (v3 = cmp(pta + 4, pta + 5) <= 0) | (v4 = cmp(pta + 6, pta + 7) <= 0))
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                               ||
+./quadsort.h:341:8: note: cast one or both operands to int to silence this warning
+12 warnings generated.
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c base.c
+base.c:220:14: warning: implicit conversion from 'int' to 'char' changes value from 245 to -11 [-Wconstant-conversion]
+  220 |                                 *pto++ = 245;
+      |                                        ~ ^~~
+base.c:234:14: warning: implicit conversion from 'int' to 'char' changes value from 248 to -8 [-Wconstant-conversion]
+  234 |                                 *pto++ = 248;
+      |                                        ~ ^~~
+2 warnings generated.
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c string.c
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c edit.c
+edit.c:166:13: warning: variable 'size' set but not used [-Wunused-but-set-variable]
+  166 |         int index, size;
+      |                    ^
+1 warning generated.
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c command.c
+---- Linking...
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -o tt++ files.o help.o trigger.o input.o main.o misc.o net.o parse.o debug.o update.o history.o vt102.o terminal.o text.o memory.o math.o split.o system.o mapper.o tables.o buffer.o event.o tokenize.o chat.o utf8.o banner.o list.o forkpty.o utils.o line.o data.o variable.o msdp.o port.o scan.o telopt_client.o screen.o cursor.o nest.o show.o mccp.o telopt_server.o draw.o log.o path.o session.o class.o config.o ssl.o regex.o substitute.o daemon.o dict.o sort.o base.o string.o edit.o command.o -lm -lpcre2-8 -lutil -lpthread -lz  
+ld: warning: building for macOS-26.4, but linking with dylib '/opt/homebrew/opt/pcre2/lib/libpcre2-8.0.dylib' which was built for newer version 27.0

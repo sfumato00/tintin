@@ -1,0 +1,5 @@
+A total: live 8257, sum max 238712, sum len 30202
+B total: live 8257, sum max 238717, sum len 30199
+display   only in A:  17 (max    707, len    513)  only in B:  17 (max    712, len    510)  B - A: max +5, len -3
+timestamp only in A:   7 (max    152, len    145)  only in B:   7 (max    152, len    145)  B - A: max +0, len +0
+other     only in A:   0 (max      0, len      0)  only in B:   0 (max      0, len      0)  B - A: max +0, len +0

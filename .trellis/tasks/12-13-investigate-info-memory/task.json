@@ -21,6 +21,6 @@
   "children": [],
   "parent": null,
   "relatedFiles": [],
-  "notes": "",
+  "notes": "2026-12-13: round 1 (baseline f640973) committed as 766a4b3 on docs/investigate-info-memory, pushed to origin. Round 2 (PR #320 build: P1 f640973+patch, P2 f51be57, L1 Debian gcc) done locally under research/patched/, not committed yet. No wrong value on any build; diagnosis unresolved. research/upstream-summary.md now covers both rounds; round 1 text kept as research/patched/upstream-summary.round1.md. finish-work deferred; never run it on fix/release-pooled-strings (PR #320).",
   "meta": {}
 }

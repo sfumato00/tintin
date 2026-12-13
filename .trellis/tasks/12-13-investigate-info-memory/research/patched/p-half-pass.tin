@@ -1,0 +1,19 @@
+#nop p-half-pass.tin - 15000 live global variables, then 20000 calls to an alias that creates one local variable.;
+#nop Tests the compaction condition empty > list_len / 2 (see predictions-addendum.md).;
+#nop Run offline in a terminal: tt++ -G p-half-pass.tin   (see patched/environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start ===};
+#info memory;
+
+#loop {1} {15000} {cnt} {#variable {g$cnt} {x}};
+#loop {1} {20000} {cnt} {mkloc value $cnt};
+
+#echo {=== REPORT 1: same pass, after globals and burst, before memory_update ===};
+#info memory;
+
+#format {now} {%U};
+
+#delay {1} {#echo {=== REPORT 2: +1s ===};#info memory};
+#delay {2} {#echo {=== REPORT 3: +2s, then #end ===};#info memory;#end};

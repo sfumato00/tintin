@@ -1,0 +1,30 @@
+p1 p-backtoback.run1.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1 p-backtoback.run2.raw R2: FREED LEN 4096 ALLOC LEN 4349 -> after cleanup
+p1 p-backtoback.run3.raw R2: FREED LEN 4096 ALLOC LEN 4349 -> after cleanup
+p1 p-backtoback.run4.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1 p-backtoback.run5.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run1.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run10.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run2.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run3.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run4.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run5.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run6.raw R2: FREED LEN 4096 ALLOC LEN 4349 -> after cleanup
+p1-btb-extra p-backtoback.run7.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run8.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+p1-btb-extra p-backtoback.run9.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0 p-backtoback.run1.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0 p-backtoback.run2.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0 p-backtoback.run3.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0-btb-extra p-backtoback.run1.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0-btb-extra p-backtoback.run2.raw R2: FREED LEN 4000004 ALLOC LEN 4000257 -> after cleanup
+b0-btb-extra p-backtoback.run3.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0-btb-extra p-backtoback.run4.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0-btb-extra p-backtoback.run5.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0-btb-extra p-backtoback.run6.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+b0-btb-extra p-backtoback.run7.raw R2: FREED LEN 0 ALLOC LEN 4000257 -> pre-cleanup
+l1 p-backtoback.run1.raw R2: FREED LEN 0 ALLOC LEN 4000229 -> pre-cleanup
+l1 p-backtoback.run2.raw R2: FREED LEN 0 ALLOC LEN 4000229 -> pre-cleanup
+l1 p-backtoback.run3.raw R2: FREED LEN 0 ALLOC LEN 4000229 -> pre-cleanup
+l1 p-backtoback.run4.raw R2: FREED LEN 0 ALLOC LEN 4000229 -> pre-cleanup
+l1 p-backtoback.run5.raw R2: FREED LEN 0 ALLOC LEN 4000229 -> pre-cleanup

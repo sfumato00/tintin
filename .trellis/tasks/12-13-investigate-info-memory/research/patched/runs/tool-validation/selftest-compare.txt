@@ -1,0 +1,8 @@
+clean run: exit 0, RESULT: 0 of 68 displayed values differ from the debugger; 0 integrity failures; 0 monotonicity failures
+empty counter off by one                 exit 1  caught
+non-NULL target below free_low           exit 1  caught
+free_full off by one                     exit 1  caught
+NULL slot missing from free[]            exit 1  caught
+released decreases                       exit 1  caught
+printer argument differs from display    exit 1  caught
+SELFTEST: 0 of 6 corruptions not caught

@@ -1,0 +1,22 @@
+#nop p-gate.tin - first burst (20000 calls) is released and compacted; a second burst inside the 10 s compaction gate;
+#nop is released but cannot be compacted. Reports inside the gate, after a quiet stretch past the gate, and after;
+#nop the next free (the disposal of the +15s delay node).;
+#nop Run offline in a terminal: tt++ -G p-gate.tin   (see patched/environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start ===};
+#info memory;
+
+#loop {1} {20000} {cnt} {mkloc value $cnt};
+
+#echo {=== REPORT 1: same pass, after burst 1, before memory_update ===};
+#info memory;
+
+#format {now} {%U};
+
+#delay {1} {#echo {=== REPORT 2: +1s, after burst 1 cleanup ===};#info memory;#loop {1} {20000} {cnt} {mkloc value $cnt};#echo {=== REPORT 3: +1s, same pass, after burst 2, before memory_update ===};#info memory};
+#delay {2} {#echo {=== REPORT 4: +2s, after burst 2 cleanup, inside the gate ===};#info memory};
+#delay {5} {#echo {=== REPORT 5: +5s, inside the gate ===};#info memory};
+#delay {15} {#echo {=== REPORT 6: +15s, past the gate, no free since about +5s ===};#info memory};
+#delay {17} {#echo {=== REPORT 7: +17s, after the +15s delay node was disposed, then #end ===};#info memory;#end};

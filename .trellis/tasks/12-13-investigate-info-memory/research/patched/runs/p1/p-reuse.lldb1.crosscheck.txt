@@ -1,0 +1,179 @@
+prefix: /Users/l/repos/tlbb/tintin-fork/.trellis/tasks/12-13-investigate-info-memory/research/patched/runs/p1/p-reuse.lldb1
+displayed #INFO MEMORY values: 119, tintin_printf2 stops with a #INFO MEMORY field: 119
+'#ERROR: index' / 'error: found freed' lines displayed: 0, such formats seen at the breakpoint: 0
+stops not at the first instruction of tintin_printf2: 0
+memory read failures: 0
+longest stop: 0.141s, total stopped: 1.580s
+
+rep field              shown          arg     expected  verdict
+0   STACK SIZE       1800018      1800018      1800018  match
+0   STACK MAX             32           32           32  match
+0   STACK CAP             18           18           18  match
+0   STACK LEN              5            5            5  match
+0   ALLOC SIZE        204389       204389       204389  match
+0   ALLOC USED          4110         4110         4110  match
+0   ALLOC MAX            256          256          256  match
+0   ALLOC LEN            237          237          237  match
+0   FREED SIZE             0            0            0  match
+0   FREED MAX              1            1            1  match
+0   FREED LEN              0            0            0  match
+0   EMPTY LEN              0            0            0  match (NULL slots walked: 0)
+0   RELEASED               0            0            0  match
+0   COMPACTED              0            0            0  match
+0   DEBUG SIZE           768          768          768  match
+0   DEBUG MAX              8            8            8  match
+0   DEBUG LEN              3            3            3  match
+1   STACK SIZE       1800018      1800018      1800018  match
+1   STACK MAX             32           32           32  match
+1   STACK CAP             18           18           18  match
+1   STACK LEN              5            5            5  match
+1   ALLOC SIZE        288925       288925       288925  match
+1   ALLOC USED         68572        68572        68572  match
+1   ALLOC MAX          32768        32768        32768  match
+1   ALLOC LEN          20241        20241        20241  match
+1   FREED SIZE             0            0            0  match
+1   FREED MAX              1            1            1  match
+1   FREED LEN              0            0            0  match
+1   EMPTY LEN              0            0            0  match (NULL slots walked: 0)
+1   RELEASED               0            0            0  match
+1   COMPACTED              0            0            0  match
+1   DEBUG SIZE           768          768          768  match
+1   DEBUG MAX              8            8            8  match
+1   DEBUG LEN              3            3            3  match
+2   STACK SIZE       1800018      1800018      1800018  match
+2   STACK MAX             32           32           32  match
+2   STACK CAP             18           18           18  match
+2   STACK LEN              2            2            2  match
+2   ALLOC SIZE        205771       205771       205771  match
+2   ALLOC USED          5267         5267         5267  match
+2   ALLOC MAX          32768        32768        32768  match
+2   ALLOC LEN          20257        20257        20257  match
+2   FREED SIZE         16301        16301        16301  match
+2   FREED MAX          32768        32768        32768  match
+2   FREED LEN          20000        20000        20000  match
+2   EMPTY LEN          15904        15904        15904  match (NULL slots walked: 15904)
+2   RELEASED           15904        15904        15904  match
+2   COMPACTED              0            0            0  match
+2   DEBUG SIZE           768          768          768  match
+2   DEBUG MAX              8            8            8  match
+2   DEBUG LEN              3            3            3  match
+3   STACK SIZE       1800018      1800018      1800018  match
+3   STACK MAX             32           32           32  match
+3   STACK CAP             18           18           18  match
+3   STACK LEN              2            2            2  match
+3   ALLOC SIZE        238717       238717       238717  match
+3   ALLOC USED         30199        30199        30199  match
+3   ALLOC MAX          32768        32768        32768  match
+3   ALLOC LEN          20257        20257        20257  match
+3   FREED SIZE             0            0            0  match
+3   FREED MAX          32768        32768        32768  match
+3   FREED LEN          12000        12000        12000  match
+3   EMPTY LEN          12000        12000        12000  match (NULL slots walked: 12000)
+3   RELEASED           15904        15904        15904  match
+3   COMPACTED              0            0            0  match
+3   DEBUG SIZE           768          768          768  match
+3   DEBUG MAX              8            8            8  match
+3   DEBUG LEN              3            3            3  match
+4   STACK SIZE       1800018      1800018      1800018  match
+4   STACK MAX             32           32           32  match
+4   STACK CAP             18           18           18  match
+4   STACK LEN              2            2            2  match
+4   ALLOC SIZE        205635       205635       205635  match
+4   ALLOC USED          5080         5080         5080  match
+4   ALLOC MAX          32768        32768        32768  match
+4   ALLOC LEN          20257        20257        20257  match
+4   FREED SIZE         16509        16509        16509  match
+4   FREED MAX          32768        32768        32768  match
+4   FREED LEN          20004        20004        20004  match
+4   EMPTY LEN          15908        15908        15908  match (NULL slots walked: 15908)
+4   RELEASED           19812        19812        19812  match
+4   COMPACTED              0            0            0  match
+4   DEBUG SIZE           768          768          768  match
+4   DEBUG MAX              8            8            8  match
+4   DEBUG LEN              3            3            3  match
+5   STACK SIZE       1800018      1800018      1800018  match
+5   STACK MAX             32           32           32  match
+5   STACK CAP             18           18           18  match
+5   STACK LEN              2            2            2  match
+5   ALLOC SIZE        306561       306561       306561  match
+5   ALLOC USED         81978        81978        81978  match
+5   ALLOC MAX          32768        32768        32768  match
+5   ALLOC LEN          24253        24253        24253  match
+5   FREED SIZE             0            0            0  match
+5   FREED MAX          32768        32768        32768  match
+5   FREED LEN              0            0            0  match
+5   EMPTY LEN              0            0            0  match (NULL slots walked: 0)
+5   RELEASED           19812        19812        19812  match
+5   COMPACTED              0            0            0  match
+5   DEBUG SIZE           768          768          768  match
+5   DEBUG MAX              8            8            8  match
+5   DEBUG LEN              3            3            3  match
+6   STACK SIZE       1800018      1800018      1800018  match
+6   STACK MAX             32           32           32  match
+6   STACK CAP             18           18           18  match
+6   STACK LEN              2            2            2  match
+6   ALLOC SIZE        205465       205465       205465  match
+6   ALLOC USED          4844         4844         4844  match
+6   ALLOC MAX          32768        32768        32768  match
+6   ALLOC LEN          24253        24253        24253  match
+6   FREED SIZE         16527        16527        16527  match
+6   FREED MAX          32768        32768        32768  match
+6   FREED LEN          24004        24004        24004  match
+6   EMPTY LEN          19908        19908        19908  match (NULL slots walked: 19908)
+6   RELEASED           39720        39720        39720  match
+6   COMPACTED              0            0            0  match
+6   DEBUG SIZE           768          768          768  match
+6   DEBUG MAX              8            8            8  match
+6   DEBUG LEN              3            3            3  match
+
+patch counters at each EMPTY LEN stop (t = seconds since the first stop):
+rep        t list_len free_len freefull free_low    empty   released  compacted  last_compact  pending
+0       0.17      237        0        0        0        0          0          0             0        0
+1       0.60    20241        0        0        0        0          0          0             0     5000
+2       1.94    20257    20000     4096    15904    15904      15904          0             0        1
+3       2.24    20257    12000        0    12000    12000      15904          0             0     2001
+4       2.96    20257    20004     4096    15908    15908      19812          0             0        1
+5       3.45    24253        0        0        0        0      19812          0             0     6001
+6       3.96    24253    24004     4096    19908    19908      39720          0             0        1
+
+pool integrity at each full walk (debugger view):
+rep at         list_len     live  flagged     null free_len  nulltgt     uniq   live_max   live_len  freed_max  checks
+0   STACK SIZE      237      237        0        0        0        0        0     204230       3954          0  all pass
+0   ALLOC SIZE      237      237        0        0        0        0        0     204389       4110          0  all pass
+0   FREED SIZE      237      237        0        0        0        0        0     204549       4270          0  all pass
+0   EMPTY LEN       237      237        0        0        0        0        0     204654       4375          0  all pass
+1   STACK SIZE    20241    20241        0        0        0        0        0     288884      68567          0  all pass
+1   ALLOC SIZE    20241    20241        0        0        0        0        0     288925      68572          0  all pass
+1   FREED SIZE    20241    20241        0        0        0        0        0     288962      68579          0  all pass
+1   EMPTY LEN     20241    20241        0        0        0        0        0     288989      68604          0  all pass
+2   STACK SIZE    20257      257     4096    15904    20000    15904    20000     205765       5334      16301  all pass
+2   ALLOC SIZE    20257      257     4096    15904    20000    15904    20000     205771       5267      16301  all pass
+2   FREED SIZE    20257      257     4096    15904    20000    15904    20000     205777       5270      16301  all pass
+2   EMPTY LEN     20257      257     4096    15904    20000    15904    20000     205781       5305      16301  all pass
+3   STACK SIZE    20257     8257        0    12000    12000    12000    12000     238713      30235          0  all pass
+3   ALLOC SIZE    20257     8257        0    12000    12000    12000    12000     238717      30199          0  all pass
+3   FREED SIZE    20257     8257        0    12000    12000    12000    12000     238720      30204          0  all pass
+3   EMPTY LEN     20257     8257        0    12000    12000    12000    12000     238720      30231          0  all pass
+4   STACK SIZE    20257      253     4096    15908    20004    15908    20004     205631       5136      16509  all pass
+4   ALLOC SIZE    20257      253     4096    15908    20004    15908    20004     205635       5080      16509  all pass
+4   FREED SIZE    20257      253     4096    15908    20004    15908    20004     205635       5083      16509  all pass
+4   EMPTY LEN     20257      253     4096    15908    20004    15908    20004     205635       5118      16509  all pass
+5   STACK SIZE    24253    24253        0        0        0        0        0     306557      82032          0  all pass
+5   ALLOC SIZE    24253    24253        0        0        0        0        0     306561      81978          0  all pass
+5   FREED SIZE    24253    24253        0        0        0        0        0     306561      81983          0  all pass
+5   EMPTY LEN     24253    24253        0        0        0        0        0     306561      82006          0  all pass
+6   STACK SIZE    24253      249     4096    19908    24004    19908    24004     205461       4900      16527  all pass
+6   ALLOC SIZE    24253      249     4096    19908    24004    19908    24004     205465       4844      16527  all pass
+6   FREED SIZE    24253      249     4096    19908    24004    19908    24004     205465       4847      16527  all pass
+6   EMPTY LEN     24253      249     4096    19908    24004    19908    24004     205465       4882      16527  all pass
+
+columns: live = non-NULL entries not flagged FREE; flagged = entries flagged FREE; null = NULL list slots;
+         nulltgt = free[] entries pointing at a NULL slot; uniq = distinct indices in free[0..free_len)
+checks:  entry->index == slot, flags are LIST or LIST|FREE, strlen == ->len for live entries (max != 257),
+         free[] in bounds / no duplicates / non-NULL targets flagged FREE, every flagged entry and every NULL slot
+         in free[], free[0..free_low) NULL only, free[free_low..free_len) non-NULL only,
+         null == empty, flagged == non-NULL targets == free_full, free_len == free_full + nulltgt,
+         live + flagged + null == list_len, list_len < list_max, free_len <= free_max
+released/compacted decreasing between consecutive stops: 0
+
+RESULT: 0 of 119 displayed values differ from the debugger; 0 integrity failures; 0 monotonicity failures

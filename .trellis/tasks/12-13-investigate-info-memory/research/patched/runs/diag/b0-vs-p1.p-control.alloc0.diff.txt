@@ -1,0 +1,2 @@
+A: #INFO MEMORY: ALLOC SIZE: %d list_len 237 live 237 sum max 204389 sum len 4110
+B: #INFO MEMORY: ALLOC SIZE: %d list_len 237 live 237 sum max 204389 sum len 4110

@@ -1,1 +1,3 @@
 {"file": ".trellis/tasks/12-13-investigate-info-memory/research/baseline.md", "reason": "Pinned upstream sources, workload and candidate explanations"}
+{"file": ".trellis/tasks/12-13-investigate-info-memory/research/findings.md", "reason": "Round 1 baseline results (F1-F4, limits) that round 2 compares against"}
+{"file": ".trellis/tasks/12-13-investigate-info-memory/research/environment.md", "reason": "Round 1 build recipe, pty runner and lldb setup to reuse for patched builds"}

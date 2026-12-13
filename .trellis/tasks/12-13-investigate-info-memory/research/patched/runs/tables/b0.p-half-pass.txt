@@ -1,0 +1,16 @@
+field                R0          R1          R2          R3
+STACK SIZE      1800018     1800018     1800018     1800018
+STACK MAX            32          32          32          32
+STACK CAP            18          18          18          18
+STACK LEN             5           5           2           2
+ALLOC SIZE       204389      707840      359241      359200
+ALLOC USED         4110      367486       98754       98692
+ALLOC MAX           256      262144      262144      262144
+ALLOC LEN           237      140241      140253      140253
+FREED SIZE            0           0      348894      348984
+FREED MAX             1           1      131072      131072
+FREED LEN             0           0       80000       80004
+DEBUG SIZE          768         768         768         768
+DEBUG MAX             8           8           8           8
+DEBUG LEN             3           3           3           3
+error lines: 0

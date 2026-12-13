@@ -1,0 +1,17 @@
+#nop p-control.tin - round 2 idle control. Same report schedule as the workload scripts, no workload.;
+#nop Run offline in a terminal: tt++ -G p-control.tin   (see patched/environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start ===};
+#info memory;
+
+#nop workload slot: intentionally empty;
+
+#echo {=== REPORT 1: same pass, after workload slot, before memory_update ===};
+#info memory;
+
+#format {now} {%U};
+
+#delay {1} {#echo {=== REPORT 2: +1s ===};#info memory};
+#delay {2} {#echo {=== REPORT 3: +2s, then #end ===};#info memory;#end};

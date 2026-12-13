@@ -1,0 +1,9 @@
+sizeof(struct str_data)=16
+str_data.index=0 max=4 len=8 flags=12
+tintin_data.memory=72
+tintin_data.dispose_list=32 dispose_next=16
+listroot.used=20
+memory_data: debug=0 debug_len=8 debug_max=12 stack=16 stack_len=24 stack_cap=28 stack_max=32 list=40 list_len=48 list_max=52 free=56 free_len=64 free_max=68
+memory_data (patch): free_full=72 free_low=76 empty=80 released=88 compacted=96 last_trim=104 last_compact=112 size=120
+STR_FLAG_STACK=1 STR_FLAG_LIST=2 STR_FLAG_FREE=4 NAME_SIZE=256
+sizeof(int)=4 sizeof(long long)=8 sizeof(time_t)=8 sizeof(void*)=8

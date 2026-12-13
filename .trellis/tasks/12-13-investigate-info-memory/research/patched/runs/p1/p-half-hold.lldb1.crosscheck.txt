@@ -1,0 +1,113 @@
+prefix: /Users/l/repos/tlbb/tintin-fork/.trellis/tasks/12-13-investigate-info-memory/research/patched/runs/p1/p-half-hold.lldb1
+displayed #INFO MEMORY values: 68, tintin_printf2 stops with a #INFO MEMORY field: 68
+'#ERROR: index' / 'error: found freed' lines displayed: 0, such formats seen at the breakpoint: 0
+stops not at the first instruction of tintin_printf2: 0
+memory read failures: 0
+longest stop: 0.514s, total stopped: 3.821s
+
+rep field              shown          arg     expected  verdict
+0   STACK SIZE       1800018      1800018      1800018  match
+0   STACK MAX             32           32           32  match
+0   STACK CAP             18           18           18  match
+0   STACK LEN              5            5            5  match
+0   ALLOC SIZE        204389       204389       204389  match
+0   ALLOC USED          4110         4110         4110  match
+0   ALLOC MAX            256          256          256  match
+0   ALLOC LEN            237          237          237  match
+0   FREED SIZE             0            0            0  match
+0   FREED MAX              1            1            1  match
+0   FREED LEN              0            0            0  match
+0   EMPTY LEN              0            0            0  match (NULL slots walked: 0)
+0   RELEASED               0            0            0  match
+0   COMPACTED              0            0            0  match
+0   DEBUG SIZE           768          768          768  match
+0   DEBUG MAX              8            8            8  match
+0   DEBUG LEN              3            3            3  match
+1   STACK SIZE       1800018      1800018      1800018  match
+1   STACK MAX             32           32           32  match
+1   STACK CAP             18           18           18  match
+1   STACK LEN              5            5            5  match
+1   ALLOC SIZE        762835       762835       762835  match
+1   ALLOC USED        402475       402475       402475  match
+1   ALLOC MAX         262144       262144       262144  match
+1   ALLOC LEN         160241       160241       160241  match
+1   FREED SIZE             0            0            0  match
+1   FREED MAX              1            1            1  match
+1   FREED LEN              0            0            0  match
+1   EMPTY LEN              0            0            0  match (NULL slots walked: 0)
+1   RELEASED               0            0            0  match
+1   COMPACTED              0            0            0  match
+1   DEBUG SIZE           768          768          768  match
+1   DEBUG MAX              8            8            8  match
+1   DEBUG LEN              3            3            3  match
+2   STACK SIZE       1800018      1800018      1800018  match
+2   STACK MAX             32           32           32  match
+2   STACK CAP             18           18           18  match
+2   STACK LEN              2            2            2  match
+2   ALLOC SIZE        414262       414262       414262  match
+2   ALLOC USED        133743       133743       133743  match
+2   ALLOC MAX         262144       262144       262144  match
+2   ALLOC LEN         160253       160253       160253  match
+2   FREED SIZE         16301        16301        16301  match
+2   FREED MAX         131072       131072       131072  match
+2   FREED LEN          80000        80000        80000  match
+2   EMPTY LEN          75904        75904        75904  match (NULL slots walked: 75904)
+2   RELEASED           75904        75904        75904  match
+2   COMPACTED              0            0            0  match
+2   DEBUG SIZE           768          768          768  match
+2   DEBUG MAX              8            8            8  match
+2   DEBUG LEN              3            3            3  match
+3   STACK SIZE       1800018      1800018      1800018  match
+3   STACK MAX             32           32           32  match
+3   STACK CAP             18           18           18  match
+3   STACK LEN              2            2            2  match
+3   ALLOC SIZE        414295       414295       414295  match
+3   ALLOC USED        133775       133775       133775  match
+3   ALLOC MAX         262144       262144       262144  match
+3   ALLOC LEN         160253       160253       160253  match
+3   FREED SIZE         16301        16301        16301  match
+3   FREED MAX         131072       131072       131072  match
+3   FREED LEN          80000        80000        80000  match
+3   EMPTY LEN          75904        75904        75904  match (NULL slots walked: 75904)
+3   RELEASED           75904        75904        75904  match
+3   COMPACTED              0            0            0  match
+3   DEBUG SIZE           768          768          768  match
+3   DEBUG MAX              8            8            8  match
+3   DEBUG LEN              3            3            3  match
+
+patch counters at each EMPTY LEN stop (t = seconds since the first stop):
+rep        t list_len free_len freefull free_low    empty   released  compacted  last_compact  pending
+0       0.12      237        0        0        0        0          0          0             0        0
+1       1.74   160241        0        0        0        0          0          0             0    20000
+2       3.99   160253    80000     4096    75904    75904      75904          0             0        1
+3       5.09   160253    80000     4096    75904    75904      75904          0             0        2
+
+pool integrity at each full walk (debugger view):
+rep at         list_len     live  flagged     null free_len  nulltgt     uniq   live_max   live_len  freed_max  checks
+0   STACK SIZE      237      237        0        0        0        0        0     204230       3954          0  all pass
+0   ALLOC SIZE      237      237        0        0        0        0        0     204389       4110          0  all pass
+0   FREED SIZE      237      237        0        0        0        0        0     204549       4270          0  all pass
+0   EMPTY LEN       237      237        0        0        0        0        0     204654       4375          0  all pass
+1   STACK SIZE   160241   160241        0        0        0        0        0     762794     402470          0  all pass
+1   ALLOC SIZE   160241   160241        0        0        0        0        0     762835     402475          0  all pass
+1   FREED SIZE   160241   160241        0        0        0        0        0     762874     402485          0  all pass
+1   EMPTY LEN    160241   160241        0        0        0        0        0     762901     402510          0  all pass
+2   STACK SIZE   160253    80253     4096    75904    80000    75904    80000     414256     133817      16301  all pass
+2   ALLOC SIZE   160253    80253     4096    75904    80000    75904    80000     414262     133743      16301  all pass
+2   FREED SIZE   160253    80253     4096    75904    80000    75904    80000     414270     133748      16301  all pass
+2   EMPTY LEN    160253    80253     4096    75904    80000    75904    80000     414275     133783      16301  all pass
+3   STACK SIZE   160253    80253     4096    75904    80000    75904    80000     414290     133796      16301  all pass
+3   ALLOC SIZE   160253    80253     4096    75904    80000    75904    80000     414295     133775      16301  all pass
+3   FREED SIZE   160253    80253     4096    75904    80000    75904    80000     414297     133780      16301  all pass
+3   EMPTY LEN    160253    80253     4096    75904    80000    75904    80000     414297     133811      16301  all pass
+
+columns: live = non-NULL entries not flagged FREE; flagged = entries flagged FREE; null = NULL list slots;
+         nulltgt = free[] entries pointing at a NULL slot; uniq = distinct indices in free[0..free_len)
+checks:  entry->index == slot, flags are LIST or LIST|FREE, strlen == ->len for live entries (max != 257),
+         free[] in bounds / no duplicates / non-NULL targets flagged FREE, every flagged entry and every NULL slot
+         in free[], free[0..free_low) NULL only, free[free_low..free_len) non-NULL only,
+         null == empty, flagged == non-NULL targets == free_full, free_len == free_full + nulltgt,
+         live + flagged + null == list_len, list_len < list_max, free_len <= free_max
+released/compacted decreasing between consecutive stops: 0
+
+RESULT: 0 of 68 displayed values differ from the debugger; 0 integrity failures; 0 monotonicity failures

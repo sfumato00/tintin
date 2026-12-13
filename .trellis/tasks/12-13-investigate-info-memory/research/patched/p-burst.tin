@@ -1,0 +1,17 @@
+#nop p-burst.tin - 20000 calls to an alias that creates one local variable (4 pool strings each), then the p-control report schedule.;
+#nop Run offline in a terminal: tt++ -G p-burst.tin   (see patched/environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start ===};
+#info memory;
+
+#loop {1} {20000} {cnt} {mkloc value $cnt};
+
+#echo {=== REPORT 1: same pass, after workload, before memory_update ===};
+#info memory;
+
+#format {now} {%U};
+
+#delay {1} {#echo {=== REPORT 2: +1s ===};#info memory};
+#delay {2} {#echo {=== REPORT 3: +2s, then #end ===};#info memory;#end};

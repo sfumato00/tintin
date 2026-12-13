@@ -1,0 +1,7 @@
+
+TinTin++ 2.02.62b
+
+(C) 2004-2026 Igor van den Hoven
+
+LGPL-2.1: GNU GPL version 2.1 or later
+

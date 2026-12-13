@@ -1,0 +1,9 @@
+R1 ALLOC SIZE        762840       762835  (b - a = -5)
+R1 ALLOC USED        402486       402475  (b - a = -11)
+R2 ALLOC SIZE        414241       414262  (b - a = 21)
+R2 ALLOC USED        133754       133743  (b - a = -11)
+R2 FREED SIZE        348894        16301  (b - a = -332593)
+R3 ALLOC SIZE        414201       414205  (b - a = 4)
+R3 ALLOC USED        133693       133689  (b - a = -4)
+R3 FREED SIZE        348984        16374  (b - a = -332610)
+differences: 8; error lines: 0 vs 0
