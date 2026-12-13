@@ -409,26 +409,35 @@ int read_buffer_mud(struct session *ses)
 	return TRUE;
 }
 
+// ttv3 patch: identifies the build whose detect_prompt leaves the held tail unconverted.
+
+__attribute__((used)) static const char ttv3_patch_marker_prompt[] = "TTV3-PATCH detect-prompt-copy 1";
+
+// Convert a copy, as upstream 2.02.62 (src/parse.c detect_prompt) does: the tail is converted
+// once, by process_more_output / readmud, whether or not it matches.
+
 int detect_prompt(struct session *ses, char *original)
 {
-	char strip[BUFFER_SIZE];
+	char raw[BUFFER_SIZE], strip[BUFFER_SIZE];
 	struct listroot *root = ses->list[LIST_PROMPT];
 	struct listnode *node;
 
 	if (HAS_BIT(ses->charset, CHARSET_FLAG_ALL_TOUTF8))
 	{
-		all_to_utf8(ses, original, strip);
-
-		strcpy(original, strip);
+		all_to_utf8(ses, original, raw);
+	}
+	else
+	{
+		strcpy(raw, original);
 	}
 
-	strip_vt102_codes(original, strip);
+	strip_vt102_codes(raw, strip);
 
 	for (root->update = 0 ; root->update < root->used ; root->update++)
 	{
 		node = root->list[root->update];
 
-		if (check_one_regexp(ses, node, strip, original, 0))
+		if (check_one_regexp(ses, node, strip, raw, 0))
 		{
 			return TRUE;
 		}
