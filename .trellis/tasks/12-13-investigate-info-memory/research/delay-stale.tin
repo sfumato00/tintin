@@ -1,0 +1,15 @@
+#nop delay-stale.tin - reduced case: delayed reports that run BEFORE deferred cleanup.;
+#nop Same burst as burst.tin, then the script blocks for 3 seconds before it schedules the two delays.;
+#nop #delay is relative to gtd->utime, which is only refreshed by utime(). The script load never calls it,;
+#nop so both delays are already overdue when the main loop starts and fire on its first pulse,;
+#nop ahead of the first memory_update() (pulse 18).;
+#nop Run offline in a terminal: tt++ -G delay-stale.tin;
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#loop {1} {20000} {cnt} {mkloc value $cnt};
+
+#system {sleep 3};
+
+#delay {1} {#echo {=== REPORT A: #delay 1 ===};#info memory};
+#delay {2} {#echo {=== REPORT B: #delay 2, then #end ===};#info memory;#end};

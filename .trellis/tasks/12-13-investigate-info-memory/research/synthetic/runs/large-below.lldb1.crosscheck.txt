@@ -1,0 +1,34 @@
+prefix: /Users/l/repos/tlbb/tintin-fork/.trellis/tasks/12-13-investigate-info-memory/research/synthetic/runs/large-below.lldb1
+displayed #INFO MEMORY values: 14, tintin_printf2 stops with a #INFO MEMORY field: 14
+'#ERROR: index' / 'error: found freed' lines displayed: 0, such formats seen at the breakpoint: 0
+stops not at the first instruction of tintin_printf2: 0
+memory read failures: 0
+longest stop: 0.122s, total stopped: 0.400s
+
+rep field              shown          arg     expected  verdict
+0   STACK SIZE       1800018      1800018          n/a  match (shown vs arg only)
+0   STACK MAX             32           32           32  match
+0   STACK CAP             18           18           18  match
+0   STACK LEN              5            5            5  match
+0   ALLOC SIZE    1966890289   1966890289          n/a  match (shown vs arg only)
+0   ALLOC USED    1966497998   1966497998          n/a  match (shown vs arg only)
+0   ALLOC MAX         262144       262144       262144  match
+0   ALLOC LEN         192245       192245       192245  match
+0   FREED SIZE             0            0          n/a  match (shown vs arg only)
+0   FREED MAX              1            1            1  match
+0   FREED LEN              0            0            0  match
+0   DEBUG SIZE           768          768          768  match
+0   DEBUG MAX              8            8            8  match
+0   DEBUG LEN              3            3            3  match
+
+pool integrity at each full walk (debugger view):
+rep at         list_len     live  flagged free_len     uniq   live_max   live_len  freed_max  pending  checks
+(no walks in this run: POOL_WALK=0, so SIZE/USED fields are compared with the argument only)
+
+columns: live = entries not flagged FREE; flagged = entries flagged FREE; uniq = distinct indices in free[0..free_len);
+         pending = gtd->dispose_list->used (nodes waiting for memory_update)
+checks:  entry->index == slot, flags are LIST or LIST|FREE, no NULL slots, strlen == ->len for live entries
+         (max != 257 only, as in do_info), free[] in bounds / no duplicates / every target flagged FREE,
+         every flagged entry present in free[], live + flagged == list_len, flagged == uniq == free_len
+
+RESULT: 0 of 14 displayed values differ from the debugger; 0 integrity failures

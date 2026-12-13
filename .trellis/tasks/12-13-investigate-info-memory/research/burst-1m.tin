@@ -1,0 +1,16 @@
+#nop burst-1m.tin - burst.tin with 1000000 calls instead of 20000. Nothing else differs.;
+#nop Whether REPORT 2 and 3 precede cleanup depends on how long the loop takes on the machine (here about 2.5s).;
+#nop Run offline in a terminal: tt++ -G burst.tin   (see environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start, before workload slot ===};
+#info memory;
+
+#loop {1} {1000000} {cnt} {mkloc value $cnt};
+
+#echo {=== REPORT 1: same pass, after workload slot, before memory_update ===};
+#info memory;
+
+#delay {1} {#echo {=== REPORT 2: +1s, after memory_update ===};#info memory};
+#delay {2} {#echo {=== REPORT 3: +2s, after memory_update, then #end ===};#info memory;#end};

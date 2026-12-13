@@ -1,0 +1,15 @@
+#nop large-below-40000.tin - SYNTHETIC large-value test, not a real workload.;
+#nop Keeps 40000 global variables of 40960 bytes alive so the live pool total is below 2^31 bytes,;
+#nop then prints #info memory once and exits. Needs about 2.5 GB of RAM.;
+#nop Run offline in a terminal: tt++ -G large-below.tin;
+
+#variable {blob} {0123456789};
+#loop {1} {12} {cnt} {#variable {blob} {$blob$blob}};
+#format {bloblen} {%L} {$blob};
+#echo {blob length: $bloblen};
+
+#loop {1} {40000} {cnt} {#variable {big$cnt} {$blob}};
+
+#echo {=== REPORT: 40000 variables alive ===};
+#info memory;
+#end;

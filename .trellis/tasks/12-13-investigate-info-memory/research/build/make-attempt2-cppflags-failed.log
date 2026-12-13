@@ -1,0 +1,7 @@
+gcc -g -O3 -Wall -flto=auto  -D_GNU_SOURCE -DHAVE_CONFIG_H     -c files.c
+In file included from files.c:16:
+./tintin.h:24:10: fatal error: 'pcre2.h' file not found
+   24 | #include <pcre2.h>
+      |          ^~~~~~~~~
+1 error generated.
+make: *** [files.o] Error 1

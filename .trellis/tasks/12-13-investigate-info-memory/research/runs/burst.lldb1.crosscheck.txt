@@ -1,0 +1,87 @@
+prefix: /Users/l/repos/tlbb/tintin-fork/.trellis/tasks/12-13-investigate-info-memory/research/runs/burst.lldb1
+displayed #INFO MEMORY values: 56, tintin_printf2 stops with a #INFO MEMORY field: 56
+'#ERROR: index' / 'error: found freed' lines displayed: 0, such formats seen at the breakpoint: 0
+stops not at the first instruction of tintin_printf2: 0
+memory read failures: 0
+longest stop: 0.919s, total stopped: 4.651s
+
+rep field              shown          arg     expected  verdict
+0   STACK SIZE       1800018      1800018      1800018  match
+0   STACK MAX             32           32           32  match
+0   STACK CAP             18           18           18  match
+0   STACK LEN              5            5            5  match
+0   ALLOC SIZE        204430       204430       204430  match
+0   ALLOC USED          4132         4132         4132  match
+0   ALLOC MAX            256          256          256  match
+0   ALLOC LEN            237          237          237  match
+0   FREED SIZE             0            0            0  match
+0   FREED MAX              1            1            1  match
+0   FREED LEN              0            0            0  match
+0   DEBUG SIZE           768          768          768  match
+0   DEBUG MAX              8            8            8  match
+0   DEBUG LEN              3            3            3  match
+1   STACK SIZE       1800018      1800018      1800018  match
+1   STACK MAX             32           32           32  match
+1   STACK CAP             18           18           18  match
+1   STACK LEN              5            5            5  match
+1   ALLOC SIZE        553960       553960       553960  match
+1   ALLOC USED        273588       273588       273588  match
+1   ALLOC MAX         131072       131072       131072  match
+1   ALLOC LEN          80241        80241        80241  match
+1   FREED SIZE             0            0            0  match
+1   FREED MAX              1            1            1  match
+1   FREED LEN              0            0            0  match
+1   DEBUG SIZE           768          768          768  match
+1   DEBUG MAX              8            8            8  match
+1   DEBUG LEN              3            3            3  match
+2   STACK SIZE       1800018      1800018      1800018  match
+2   STACK MAX             32           32           32  match
+2   STACK CAP             18           18           18  match
+2   STACK LEN              2            2            2  match
+2   ALLOC SIZE        554288       554288       554288  match
+2   ALLOC USED        273797       273797       273797  match
+2   ALLOC MAX         131072       131072       131072  match
+2   ALLOC LEN          80249        80249        80249  match
+2   FREED SIZE             0            0            0  match
+2   FREED MAX              1            1            1  match
+2   FREED LEN              0            0            0  match
+2   DEBUG SIZE           768          768          768  match
+2   DEBUG MAX              8            8            8  match
+2   DEBUG LEN              3            3            3  match
+3   STACK SIZE       1800018      1800018      1800018  match
+3   STACK MAX             32           32           32  match
+3   STACK CAP             18           18           18  match
+3   STACK LEN              2            2            2  match
+3   ALLOC SIZE        554358       554358       554358  match
+3   ALLOC USED        273808       273808       273808  match
+3   ALLOC MAX         131072       131072       131072  match
+3   ALLOC LEN          80249        80249        80249  match
+3   FREED SIZE             0            0            0  match
+3   FREED MAX              1            1            1  match
+3   FREED LEN              0            0            0  match
+3   DEBUG SIZE           768          768          768  match
+3   DEBUG MAX              8            8            8  match
+3   DEBUG LEN              3            3            3  match
+
+pool integrity at each full walk (debugger view):
+rep at         list_len     live  flagged free_len     uniq   live_max   live_len  freed_max  pending  checks
+0   STACK SIZE      237      237        0        0        0     204274       3976          0        0  all pass
+0   ALLOC SIZE      237      237        0        0        0     204430       4132          0        0  all pass
+0   FREED SIZE      237      237        0        0        0     204590       4292          0        0  all pass
+1   STACK SIZE    80241    80241        0        0        0     553812     273492          0    20000  all pass
+1   ALLOC SIZE    80241    80241        0        0        0     553960     273588          0    20000  all pass
+1   FREED SIZE    80241    80241        0        0        0     553972     273599          0    20000  all pass
+2   STACK SIZE    80249    80249        0        0        0     554254     273834          0    20001  all pass
+2   ALLOC SIZE    80249    80249        0        0        0     554288     273797          0    20001  all pass
+2   FREED SIZE    80249    80249        0        0        0     554300     273808          0    20001  all pass
+3   STACK SIZE    80249    80249        0        0        0     554353     273817          0    20002  all pass
+3   ALLOC SIZE    80249    80249        0        0        0     554358     273808          0    20002  all pass
+3   FREED SIZE    80249    80249        0        0        0     554369     273819          0    20002  all pass
+
+columns: live = entries not flagged FREE; flagged = entries flagged FREE; uniq = distinct indices in free[0..free_len);
+         pending = gtd->dispose_list->used (nodes waiting for memory_update)
+checks:  entry->index == slot, flags are LIST or LIST|FREE, no NULL slots, strlen == ->len for live entries
+         (max != 257 only, as in do_info), free[] in bounds / no duplicates / every target flagged FREE,
+         every flagged entry present in free[], live + flagged == list_len, flagged == uniq == free_len
+
+RESULT: 0 of 56 displayed values differ from the debugger; 0 integrity failures

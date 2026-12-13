@@ -1,0 +1,15 @@
+#nop delay-fresh.tin - counterpart of delay-stale.tin. The only functional difference is the #format line.;
+#nop %U calls utime(), which refreshes gtd->utime, so the two delays are measured from "now";
+#nop and the reports run after memory_update().;
+#nop Run offline in a terminal: tt++ -G delay-fresh.tin;
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#loop {1} {20000} {cnt} {mkloc value $cnt};
+
+#system {sleep 3};
+
+#format {now} {%U};
+
+#delay {1} {#echo {=== REPORT A: #delay 1 ===};#info memory};
+#delay {2} {#echo {=== REPORT B: #delay 2, then #end ===};#info memory;#end};

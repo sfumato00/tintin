@@ -1,0 +1,16 @@
+#nop burst-200k.tin - burst.tin with 200000 calls instead of 20000. Nothing else differs.;
+#nop 20000 calls to an alias that creates one local variable, then the same four-report schedule as control.tin.;
+#nop Run offline in a terminal: tt++ -G burst.tin   (see environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start, before workload slot ===};
+#info memory;
+
+#loop {1} {200000} {cnt} {mkloc value $cnt};
+
+#echo {=== REPORT 1: same pass, after workload slot, before memory_update ===};
+#info memory;
+
+#delay {1} {#echo {=== REPORT 2: +1s, after memory_update ===};#info memory};
+#delay {2} {#echo {=== REPORT 3: +2s, after memory_update, then #end ===};#info memory;#end};

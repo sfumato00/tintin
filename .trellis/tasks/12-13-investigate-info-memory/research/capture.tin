@@ -1,0 +1,18 @@
+#nop capture.tin - separate check of the capture path. Same burst as burst.tin.;
+#nop After cleanup: one direct report, one report captured with #line capture and printed back, one direct report.;
+#nop Run offline in a terminal: tt++ -G capture.tin;
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#loop {1} {20000} {cnt} {mkloc value $cnt};
+
+#delay {1} {
+	#echo {=== DIRECT 1 ===};
+	#info memory;
+	#line capture {cap} {#info memory};
+	#echo {=== CAPTURED, printed back from the variable ===};
+	#foreach {*cap[%*]} {idx} {#echo {%s} {$cap[$idx]}};
+	#echo {=== DIRECT 2 ===};
+	#info memory;
+	#end
+};

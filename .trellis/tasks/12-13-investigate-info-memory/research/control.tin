@@ -1,0 +1,16 @@
+#nop control.tin - idle control for the #info memory investigation.;
+#nop Same alias definition and same four-report schedule as burst.tin. The alias is never called.;
+#nop Run offline in a terminal: tt++ -G control.tin   (see environment.md);
+
+#alias {mkloc} {#local {tmp} {%0}};
+
+#echo {=== REPORT 0: script start, before workload slot ===};
+#info memory;
+
+#nop workload slot: intentionally empty in the control;
+
+#echo {=== REPORT 1: same pass, after workload slot, before memory_update ===};
+#info memory;
+
+#delay {1} {#echo {=== REPORT 2: +1s, after memory_update ===};#info memory};
+#delay {2} {#echo {=== REPORT 3: +2s, after memory_update, then #end ===};#info memory;#end};
