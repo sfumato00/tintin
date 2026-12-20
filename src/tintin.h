@@ -2531,6 +2531,7 @@ extern void copy_nest_node(struct listroot *dst_root, struct listnode *dst, stru
 #define __NET_H__
 
 extern int connect_mud(struct session *ses, char *host, char *port);
+extern int ttv3_low_latency_enabled(void);
 extern void write_line_mud(struct session *ses, char *line, int size);
 extern int read_buffer_mud(struct session *ses);
 extern void readmud(struct session *ses);

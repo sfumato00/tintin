@@ -125,7 +125,7 @@ struct listroot *copy_list(struct session *ses, struct listroot *sourcelist, int
 				case LIST_TICKER:
 					node->val64 = gtd->utime + (long long) (tintoi(node->arg3) * 1000000.0);
 
-					if (node->val64 < gtd->utime_next_tick)
+					if ((ttv3_low_latency_enabled() && gtd->utime_next_tick == 0) || node->val64 < gtd->utime_next_tick)
 					{
 						gtd->utime_next_tick = node->val64;
 					}
@@ -210,7 +210,7 @@ struct listnode *create_node_list(struct listroot *root, char *arg1, char *arg2,
 		case LIST_DELAY:
 			node->val64 = (long long) tintoi(node->arg1);
 
-			if (node->val64 < gtd->utime_next_delay)
+			if ((ttv3_low_latency_enabled() && gtd->utime_next_delay == 0) || node->val64 < gtd->utime_next_delay)
 			{
 				gtd->utime_next_delay = node->val64;
 			}
@@ -219,7 +219,7 @@ struct listnode *create_node_list(struct listroot *root, char *arg1, char *arg2,
 		case LIST_TICKER:
 			node->val64 = gtd->utime + (long long) (tintoi(arg3) * 1000000.0);
 
-			if (node->val64 < gtd->utime_next_tick)
+			if ((ttv3_low_latency_enabled() && gtd->utime_next_tick == 0) || node->val64 < gtd->utime_next_tick)
 			{
 				gtd->utime_next_tick = node->val64;
 			}
@@ -264,9 +264,9 @@ struct listnode *update_node_list(struct listroot *root, char *arg1, char *arg2,
 		switch (root->type)
 		{
 			case LIST_TICKER:
-				node->val64 = gtd->utime + (long long) tintoi(arg3) * 1000000;
+				node->val64 = gtd->utime + (ttv3_low_latency_enabled() ? (long long) (tintoi(arg3) * 1000000.0) : (long long) tintoi(arg3) * 1000000);
 
-				if (node->val64 < gtd->utime_next_tick)
+				if ((ttv3_low_latency_enabled() && gtd->utime_next_tick == 0) || node->val64 < gtd->utime_next_tick)
 				{
 					gtd->utime_next_tick = node->val64;
 				}

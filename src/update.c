@@ -29,6 +29,13 @@
 
 __attribute__((used)) static const char ttv3_patch_marker_eof[] = "TTV3-PATCH eof-replay 1";
 
+// ttv3 patch: identifies the build with event-driven socket wakeup, TCP_NODELAY/QUICKACK,
+// and zero idle-socket poll throttling under TTV3_LOW_LATENCY=1.
+
+__attribute__((used)) static const char ttv3_patch_marker_low_latency[] = "TTV3-PATCH low-latency-io 2";
+
+#include <errno.h>
+#include <unistd.h>
 #include <sys/types.h>
 #include <sys/time.h>
 #include <fcntl.h>
@@ -86,6 +93,195 @@ extern void time_update(void);
 extern long long display_timer(struct session *ses, int timer);
 extern void open_timer(int timer);
 extern void close_timer(int timer);
+
+int ttv3_low_latency_enabled(void)
+{
+	static int cached = -1;
+
+	if (cached < 0)
+	{
+		if (getenv("TTE_CLOCK_FILE") != NULL)
+		{
+			cached = 0;
+		}
+		else
+		{
+			const char *v = getenv("TTV3_LOW_LATENCY");
+			cached = (v && strcmp(v, "1") == 0) ? 1 : 0;
+		}
+	}
+	return cached;
+}
+
+static void ttv3_low_latency_wait(unsigned long long deadline_utime)
+{
+	static int stdin_is_tty = -1;
+	int sub_iters = 0;
+
+	if (stdin_is_tty < 0)
+	{
+		stdin_is_tty = isatty(STDIN_FILENO) ? 1 : 0;
+	}
+
+	while (sub_iters++ < 64)
+	{
+		unsigned long long now = utime();
+
+		if (now >= deadline_utime)
+		{
+			break;
+		}
+
+		unsigned long long rem = deadline_utime - now;
+
+		if (gtd->utime_next_delay > 0)
+		{
+			if (gtd->utime_next_delay <= now)
+			{
+				open_timer(TIMER_UPDATE_DELAYS);
+				delay_update();
+				close_timer(TIMER_UPDATE_DELAYS);
+				continue;
+			}
+			unsigned long long drem = gtd->utime_next_delay - now;
+			if (drem < rem)
+			{
+				rem = drem;
+			}
+		}
+
+		// Named #DELAY {name} {body} {sec} lives in LIST_TICKER (shots=1), normally polled only
+		// every 100ms (PULSE_UPDATE_TICKS=10). Wake directly at gtd->utime_next_tick instead.
+		if (gtd->utime_next_tick > 0)
+		{
+			if (gtd->utime_next_tick <= now)
+			{
+				open_timer(TIMER_UPDATE_TICKS);
+				tick_update();
+				close_timer(TIMER_UPDATE_TICKS);
+				continue;
+			}
+			unsigned long long trem = gtd->utime_next_tick - now;
+			if (trem < rem)
+			{
+				rem = trem;
+			}
+		}
+
+		fd_set rfds, efds;
+		int maxfd = -1;
+		int watch_stdin = 0;
+		struct session *ses;
+
+		FD_ZERO(&rfds);
+		FD_ZERO(&efds);
+
+		if (stdin_is_tty && !HAS_BIT(gtd->flags, TINTIN_FLAG_NOHUP) && !gtd->detach_port && STDIN_FILENO >= 0 && STDIN_FILENO < FD_SETSIZE)
+		{
+			FD_SET(STDIN_FILENO, &rfds);
+			watch_stdin = 1;
+			if (STDIN_FILENO > maxfd)
+			{
+				maxfd = STDIN_FILENO;
+			}
+		}
+
+		for (ses = gts->next ; ses ; ses = ses->next)
+		{
+			if (HAS_BIT(ses->flags, SES_FLAG_CONNECTED) && ses->socket >= 0 && ses->socket < FD_SETSIZE)
+			{
+				FD_SET(ses->socket, &rfds);
+				FD_SET(ses->socket, &efds);
+				if (ses->socket > maxfd)
+				{
+					maxfd = ses->socket;
+				}
+			}
+		}
+
+		struct timeval tv;
+		tv.tv_sec  = (time_t) (rem / 1000000ULL);
+		tv.tv_usec = (suseconds_t) (rem % 1000000ULL);
+
+		int rv = select(maxfd + 1, maxfd >= 0 ? &rfds : NULL, NULL, maxfd >= 0 ? &efds : NULL, &tv);
+
+		if (rv < 0)
+		{
+			if (errno == EINTR)
+			{
+				continue;
+			}
+			break;
+		}
+
+		utime();
+
+		if (rv == 0)
+		{
+			int ran_timer = 0;
+
+			if (gtd->utime_next_delay > 0 && gtd->utime >= gtd->utime_next_delay)
+			{
+				open_timer(TIMER_UPDATE_DELAYS);
+				delay_update();
+				close_timer(TIMER_UPDATE_DELAYS);
+				ran_timer = 1;
+			}
+			if (gtd->utime_next_tick > 0 && gtd->utime >= gtd->utime_next_tick)
+			{
+				open_timer(TIMER_UPDATE_TICKS);
+				tick_update();
+				close_timer(TIMER_UPDATE_TICKS);
+				ran_timer = 1;
+			}
+			if (ran_timer)
+			{
+				continue;
+			}
+			break;
+		}
+
+		if (watch_stdin && FD_ISSET(STDIN_FILENO, &rfds))
+		{
+			open_timer(TIMER_UPDATE_INPUT);
+			update_input();
+			close_timer(TIMER_UPDATE_INPUT);
+		}
+
+		int sess_ready = 0;
+		for (ses = gts->next ; ses ; ses = ses->next)
+		{
+			if (HAS_BIT(ses->flags, SES_FLAG_CONNECTED) && ses->socket >= 0 && ses->socket < FD_SETSIZE)
+			{
+				if (FD_ISSET(ses->socket, &rfds) || FD_ISSET(ses->socket, &efds))
+				{
+					sess_ready = 1;
+					break;
+				}
+			}
+		}
+
+		if (sess_ready)
+		{
+			open_timer(TIMER_UPDATE_SESSIONS);
+			update_sessions();
+			close_timer(TIMER_UPDATE_SESSIONS);
+		}
+
+		if (gtd->utime_next_delay > 0 && gtd->utime >= gtd->utime_next_delay)
+		{
+			open_timer(TIMER_UPDATE_DELAYS);
+			delay_update();
+			close_timer(TIMER_UPDATE_DELAYS);
+		}
+		if (gtd->utime_next_tick > 0 && gtd->utime >= gtd->utime_next_tick)
+		{
+			open_timer(TIMER_UPDATE_TICKS);
+			tick_update();
+			close_timer(TIMER_UPDATE_TICKS);
+		}
+	}
+}
 
 
 
@@ -207,11 +403,14 @@ void mainloop(void)
 			close_timer(TIMER_UPDATE_PORT);
 		}	
 
-		if (--pulse.update_ticks == 0)
+		if (--pulse.update_ticks == 0 || (ttv3_low_latency_enabled() && gtd->utime_next_tick > 0 && gtd->utime >= gtd->utime_next_tick))
 		{
 			open_timer(TIMER_UPDATE_TICKS);
 
-			pulse.update_ticks = PULSE_UPDATE_TICKS;
+			if (pulse.update_ticks == 0)
+			{
+				pulse.update_ticks = PULSE_UPDATE_TICKS;
+			}
 
 			tick_update();
 
@@ -283,9 +482,16 @@ void mainloop(void)
 
 		if (wait_time_val > 0)
 		{
-			wait_time.tv_usec = wait_time_val;
+			if (ttv3_low_latency_enabled())
+			{
+				ttv3_low_latency_wait(end_utime + (unsigned long long) wait_time_val);
+			}
+			else
+			{
+				wait_time.tv_usec = wait_time_val;
 
-			select(0, NULL, NULL, NULL, &wait_time);
+				select(0, NULL, NULL, NULL, &wait_time);
+			}
 		}
 		else
 		{
@@ -302,7 +508,7 @@ void update_input(void)
 	static struct timeval timeout;
 	static unsigned char sleep;
 
-	if (gtd->time_input < gtd->time)
+	if (!ttv3_low_latency_enabled() && gtd->time_input < gtd->time)
 	{
 		if (sleep++ < 10)
 		{
@@ -358,7 +564,7 @@ void update_sessions(void)
 	struct session *ses;
 	int rv;
 
-	if (gtd->time_session < gtd->time)
+	if (!ttv3_low_latency_enabled() && gtd->time_session < gtd->time)
 	{
 		if (sleep++ < 10)
 		{
@@ -919,7 +1125,7 @@ void tick_update(void)
 
 				show_info(ses, LIST_TICKER, "#INFO TICKER {%s} INITIALIZED WITH TIMESTAMP {%lld}", node->arg1, node->val64);
 
-				if (node->val64 < gtd->utime_next_tick)
+				if (!(node->shots == 1 && !HAS_BIT(root->flags, LIST_FLAG_IGNORE)) && node->val64 < gtd->utime_next_tick)
 				{
 					gtd->utime_next_tick = node->val64;
 				}

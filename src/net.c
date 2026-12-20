@@ -155,6 +155,18 @@ int connect_mud(struct session *ses, char *host, char *port)
 		syserr_printf(ses, "connect_mud: setsockopt:");
 	}
 
+#ifdef TCP_NODELAY
+	optval = 1;
+	setsockopt(sock, IPPROTO_TCP, TCP_NODELAY, &optval, sizeof(optval));
+#endif
+#ifdef TCP_QUICKACK
+	if (ttv3_low_latency_enabled())
+	{
+		optval = 1;
+		setsockopt(sock, IPPROTO_TCP, TCP_QUICKACK, &optval, sizeof(optval));
+	}
+#endif
+
 	if (gts->connect_retry == 0)
 	{
 		ses->connect_error = connect(sock, address->ai_addr, address->ai_addrlen);
@@ -268,6 +280,20 @@ int connect_mud(struct session *ses, char *host, char *port)
 	{
 		syserr_printf(ses, "connect_mud: fcntl O_NDELAY|O_NONBLOCK");
 	}
+
+#ifdef TCP_NODELAY
+	{
+		int nodelay = 1;
+		setsockopt(sock, IPPROTO_TCP, TCP_NODELAY, &nodelay, sizeof(nodelay));
+	}
+#endif
+#ifdef TCP_QUICKACK
+	if (ttv3_low_latency_enabled())
+	{
+		int qack = 1;
+		setsockopt(sock, IPPROTO_TCP, TCP_QUICKACK, &qack, sizeof(qack));
+	}
+#endif
 
 	RESTRING(ses->session_ip, inet_ntoa(sockaddr.sin_addr));
 
@@ -401,6 +427,13 @@ int read_buffer_mud(struct session *ses)
 		pop_call();
 		return FALSE;
 	}
+#ifdef TCP_QUICKACK
+	if (ttv3_low_latency_enabled())
+	{
+		int qack = 1;
+		setsockopt(ses->socket, IPPROTO_TCP, TCP_QUICKACK, &qack, sizeof(qack));
+	}
+#endif
 	buffer[size] = 0;
 
 	ses->read_len = client_translate_telopts(ses, buffer, size);
