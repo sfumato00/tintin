@@ -303,7 +303,7 @@ DO_LINE(line_log)
 		{
 			logit(ses, arg2, ses->log->file, LOG_FLAG_NONE);
 		}
-		else if (ses->log->line_time == gtd->time && !strcmp(ses->log->line_name, arg1))
+		else if (ses->log->line_file && ses->log->line_time == gtd->time && !strcmp(ses->log->line_name, arg1))
 		{
 			logit(ses, arg2, ses->log->line_file, LOG_FLAG_NONE);
 		}
@@ -327,13 +327,13 @@ DO_LINE(line_log)
 			}
 			else
 			{
-				show_error(ses, LIST_COMMAND, "#ERROR: #LINE LOG {%s}: COULDN'T OPEN FILE.", arg1);
+				ttv3_report_log_error(ses, "#LINE LOG", arg1, errno, "COULDN'T OPEN FILE", 0);
 			}
 		}
 	}
 	else if (*arg1)
 	{
-		if (ses->log->next_time == gtd->time && !strcmp(ses->log->next_name, arg1))
+		if (ses->log->next_file && ses->log->next_time == gtd->time && !strcmp(ses->log->next_name, arg1))
 		{
 			SET_BIT(ses->log->mode, LOG_FLAG_NEXT);
 		}
@@ -353,7 +353,7 @@ DO_LINE(line_log)
 		}
 		else
 		{
-			show_error(ses, LIST_COMMAND, "#ERROR: #LINE LOG {%s}: COULDN'T OPEN FILE.", arg1);
+			ttv3_report_log_error(ses, "#LINE LOG", arg1, errno, "COULDN'T OPEN FILE", 0);
 		}
 	}
 	else
@@ -377,7 +377,7 @@ DO_LINE(line_logverbatim)
 		{
 			logit(ses, arg2, ses->log->file, LOG_FLAG_LINEFEED);
 		}
-		else if (ses->log->line_time == gtd->time && !strcmp(ses->log->line_name, arg1))
+		else if (ses->log->line_file && ses->log->line_time == gtd->time && !strcmp(ses->log->line_name, arg1))
 		{
 			logit(ses, arg2, ses->log->line_file, LOG_FLAG_LINEFEED|LOG_FLAG_PLAIN);
 		}
@@ -399,13 +399,13 @@ DO_LINE(line_logverbatim)
 			}
 			else
 			{
-				show_error(ses, LIST_COMMAND, "#ERROR: #LINE LOGVERBATIM {%s}: COULDN'T OPEN FILE.", arg1);
+				ttv3_report_log_error(ses, "#LINE LOGVERBATIM", arg1, errno, "COULDN'T OPEN FILE", 0);
 			}
 		}
 	}
 	else if (*arg1)
 	{
-		if (ses->log->next_time == gtd->time && !strcmp(ses->log->next_name, arg1))
+		if (ses->log->next_file && ses->log->next_time == gtd->time && !strcmp(ses->log->next_name, arg1))
 		{
 			SET_BIT(ses->log->mode, LOG_FLAG_NEXT);
 		}
@@ -425,7 +425,7 @@ DO_LINE(line_logverbatim)
 		}
 		else
 		{
-			show_error(ses, LIST_COMMAND, "#ERROR: #LINE LOGVERBATIM {%s}: COULDN'T OPEN FILE.", arg1);
+			ttv3_report_log_error(ses, "#LINE LOGVERBATIM", arg1, errno, "COULDN'T OPEN FILE", 0);
 		}
 	}
 	else

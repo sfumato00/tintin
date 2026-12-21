@@ -608,6 +608,14 @@ void update_sessions(void)
 
 			if (HAS_BIT(ses->flags, SES_FLAG_CONNECTED))
 			{
+				if (ses->socket < 0 || ses->socket >= FD_SETSIZE)
+				{
+					errno = EBADF;
+					syserr_printf(ses, "update_sessions: socket %d out of FD_SETSIZE (%d)", ses->socket, FD_SETSIZE);
+					SET_BIT(ses->flags, SES_FLAG_LINKLOST);
+					cleanup_session(ses);
+					continue;
+				}
 
 				while (TRUE)
 				{
@@ -1318,6 +1326,44 @@ void time_update(void)
 		return;
 	}
 	gtd->time = time(NULL);
+
+	if (gts)
+	{
+		struct session *ses;
+
+		for (ses = gts ; ses ; ses = gtd->update)
+		{
+			gtd->update = ses->next;
+
+			if (ses->log)
+			{
+				if (ses->log->line_file && gtd->time > ses->log->line_time + 1)
+				{
+					FILE *fp = ses->log->line_file;
+					ses->log->line_file = NULL;
+					ses->log->line_time = 0;
+
+					errno = 0;
+					if (fclose(fp) != 0)
+					{
+						ttv3_report_log_error(ses, "#LINE LOG", ses->log->line_name, errno ? errno : EIO, "WRITE FAILED", 1);
+					}
+				}
+				if (ses->log->next_file && !HAS_BIT(ses->log->mode, LOG_FLAG_NEXT) && gtd->time > ses->log->next_time + 1)
+				{
+					FILE *fp = ses->log->next_file;
+					ses->log->next_file = NULL;
+					ses->log->next_time = 0;
+
+					errno = 0;
+					if (fclose(fp) != 0)
+					{
+						ttv3_report_log_error(ses, "#LINE LOG", ses->log->next_name, errno ? errno : EIO, "WRITE FAILED", 1);
+					}
+				}
+			}
+		}
+	}
 
 	if (!HAS_BIT(gtd->event_flags, EVENT_FLAG_TIME))
 	{

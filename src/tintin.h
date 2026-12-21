@@ -1322,6 +1322,7 @@ struct log_data
 	char                    stamp_text[100];
 	char                  * stamp_strf;
 	time_t                  stamp_time;
+	time_t                  err_time;
 };
 
 struct split_data
@@ -2378,6 +2379,8 @@ extern void init_log(struct session *ses);
 extern void free_log(struct session *ses);
 
 extern void logit(struct session *ses, char *txt, FILE *file, int newline);
+extern int ttv3_in_log_error(void);
+extern void ttv3_report_log_error(struct session *ses, const char *label, const char *path, int saved_errno, const char *reason, int rate_limit);
 extern void write_html_header(struct session *ses, FILE *fp);
 extern void vt102_to_html(struct session *ses, char *txt, char *out);
 

@@ -1135,11 +1135,20 @@ DO_BUFFER(buffer_write)
 	{
 		if ((fp = fopen(arg1, "w")))
 		{
-			show_message(ses, LIST_COMMAND, "#BUFFER WRITE: %d LINES WRITTEN TO {%s}.", ses->scroll->used - 1, arg1);
+			int write_err = 0;
+			int saved_errno = 0;
+			int line_cnt = ses->scroll->used - 1;
 
+			errno = 0;
 			logheader(ses, fp, ses->log->mode | LOG_FLAG_OVERWRITE);
 
-			for (cnt = 1 ; cnt < ses->scroll->used ; cnt++)
+			if (ferror(fp))
+			{
+				write_err = 1;
+				saved_errno = errno;
+			}
+
+			for (cnt = 1 ; !write_err && cnt < ses->scroll->used ; cnt++)
 			{
 				if (HAS_BIT(ses->log->mode, LOG_FLAG_PLAIN))
 				{
@@ -1153,14 +1162,37 @@ DO_BUFFER(buffer_write)
 				{
 					strcpy(arg2, ses->scroll->buffer[cnt]->str);
 				}
-				fprintf(fp, "%s\n", arg2);
+				errno = 0;
+				if (fprintf(fp, "%s\n", arg2) < 0 || ferror(fp))
+				{
+					write_err = 1;
+					saved_errno = errno;
+					break;
+				}
 			}
 
-			fclose(fp);
+			errno = 0;
+			if (fclose(fp) != 0)
+			{
+				if (!write_err)
+				{
+					write_err = 1;
+					saved_errno = errno;
+				}
+			}
+
+			if (write_err)
+			{
+				ttv3_report_log_error(ses, "#BUFFER WRITE", arg1, saved_errno ? saved_errno : EIO, "WRITE FAILED", 0);
+			}
+			else
+			{
+				show_message(ses, LIST_COMMAND, "#BUFFER WRITE: %d LINES WRITTEN TO {%s}.", line_cnt, arg1);
+			}
 		}
 		else
 		{
-			show_error(ses, LIST_COMMAND, "#ERROR: #BUFFER WRITE {%s}: COULDN'T OPEN FILE.", arg1);
+			ttv3_report_log_error(ses, "#BUFFER WRITE", arg1, errno, "COULDN'T OPEN FILE", 0);
 		}
 	}
 	return;

@@ -46,6 +46,13 @@ int wait_on_connect(struct session *ses, int sock, int connect_error)
 	static fd_set wfd;
 	socklen_t len, val;
 
+	if (sock < 0 || sock >= FD_SETSIZE)
+	{
+		errno = EBADF;
+		syserr_printf(ses, "wait_on_connect: socket %d out of FD_SETSIZE (%d)", sock, FD_SETSIZE);
+		return -1;
+	}
+
 	FD_ZERO(&rfd);
 	FD_ZERO(&wfd);
 

@@ -655,7 +655,7 @@ void tintin_puts3(struct session *ses, char *string, int prompt)
 		return;
 	}
 
-	if (ses->check_output)
+	if (ses->check_output && !ttv3_in_log_error())
 	{
 		process_more_output(ses, "", FALSE);
 	}
