@@ -732,6 +732,7 @@ DO_COMMAND(do_script)
 			}
 
 			pclose(script);
+			ttv3_poll_pending_fatal();
 		}
 		else
 		{
@@ -805,6 +806,7 @@ DO_COMMAND(do_script)
 			}
 
 			pclose(script);
+			ttv3_poll_pending_fatal();
 		}
 		else
 		{
@@ -962,6 +964,8 @@ DO_COMMAND(do_system)
 	}
 
 	refresh_session_terminal(gtd->ses);
+
+	ttv3_poll_pending_fatal();
 
 	return ses;
 }

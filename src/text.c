@@ -99,6 +99,18 @@ void print_stdout(int row, int col, char *format, ...)
 	len = vasprintf(&buffer, format, args);
 	va_end(args);
 
+	if (len < 0 || buffer == NULL)
+	{
+		return;
+	}
+
+	if (gtd == NULL)
+	{
+		fputs(buffer, stdout);
+		free(buffer);
+		return;
+	}
+
 	if (gtd->detach_port)
 	{
 		if (gtd->detach_sock)
@@ -111,7 +123,7 @@ void print_stdout(int row, int col, char *format, ...)
 	}
 	else
 	{
-		if (gtd->level->ignore == 0)
+		if (gtd->level && gtd->level->ignore == 0)
 		{
 			SET_BIT(gtd->flags, TINTIN_FLAG_DISPLAYUPDATE);
 		}
@@ -346,7 +358,7 @@ int word_wrap_split(struct session *ses, char *textin, char *textout, int wrap, 
 	{
 		if (cur_height > 10000 || cur_width > 100000)
 		{
-			print_stdout(0, 0, "debug: word_wrap_split: wrap %d height %d width %d los %d start %d end %d\n", wrap, cur_height, cur_width, pto - los, start, end);
+			print_stdout(0, 0, "debug: word_wrap_split: wrap %d height %d width %d los %td start %d end %d\n", wrap, cur_height, cur_width, pto - los, start, end);
 			pop_call();
 			return 1;
 		}

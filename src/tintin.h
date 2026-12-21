@@ -2394,6 +2394,9 @@ extern void abort_handler(int signal);
 extern void pipe_handler(int signal);
 extern void suspend_handler(int signal);
 extern void trap_handler(int signal);
+extern void trap_async_handler(int signal);
+extern void ttv3_poll_pending_signals(void);
+extern void ttv3_poll_pending_fatal(void);
 extern  int main(int argc, char **argv);
 extern void init_tintin(int greeting);
 extern void quitmsg(char *message);
@@ -2908,8 +2911,14 @@ extern char *get_charset(struct session *ses);
 #ifndef __TEXT_H__
 #define __TEXT_H__
 
+#if defined(__GNUC__) || defined(__clang__)
+#define TTV3_PRINTF_ATTR(fmt_idx, arg_idx) __attribute__((format(printf, fmt_idx, arg_idx)))
+#else
+#define TTV3_PRINTF_ATTR(fmt_idx, arg_idx)
+#endif
+
 extern void print_line(struct session *ses, char **str, int isaprompt);
-extern void print_stdout(int row, int col, char *format, ...);
+extern void print_stdout(int row, int col, char *format, ...) TTV3_PRINTF_ATTR(3, 4);
 extern  int word_wrap(struct session *ses, char *textin, char *textout, int display, int *height, int *width);
 extern  int word_wrap_split(struct session *ses, char *textin, char *textout, int wrap, int start, int end, int flags, int *height, int *width);
 

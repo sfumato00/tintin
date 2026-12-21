@@ -125,6 +125,8 @@ static void ttv3_low_latency_wait(unsigned long long deadline_utime)
 
 	while (sub_iters++ < 64)
 	{
+		ttv3_poll_pending_signals();
+
 		unsigned long long now = utime();
 
 		if (now >= deadline_utime)
@@ -204,6 +206,8 @@ static void ttv3_low_latency_wait(unsigned long long deadline_utime)
 		tv.tv_usec = (suseconds_t) (rem % 1000000ULL);
 
 		int rv = select(maxfd + 1, maxfd >= 0 ? &rfds : NULL, NULL, maxfd >= 0 ? &efds : NULL, &tv);
+
+		ttv3_poll_pending_signals();
 
 		if (rv < 0)
 		{
@@ -311,6 +315,8 @@ void mainloop(void)
 
 	while (TRUE)
 	{
+		ttv3_poll_pending_signals();
+
 		start_utime = utime();
 
 		gtd->total_io_exec  += span_time_val;
