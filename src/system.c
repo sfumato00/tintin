@@ -140,6 +140,10 @@ typedef struct
 static ttv3_sql_slot ttv3_sql_cache[TTV3_SQL_CACHE_SLOTS];
 static unsigned long long ttv3_sql_lru_clock = 0;
 static int ttv3_sql_atexit_registered = 0;
+static long long ttv3_sql_stat_hits = 0;
+static long long ttv3_sql_stat_misses = 0;
+static long long ttv3_sql_stat_fallbacks = 0;
+static long long ttv3_sql_stat_evictions = 0;
 
 static void ttv3_sql_slot_close(ttv3_sql_slot *s)
 {
@@ -147,6 +151,7 @@ static void ttv3_sql_slot_close(ttv3_sql_slot *s)
 	{
 		sqlite3_close(s->db);
 		s->db = NULL;
+		ttv3_sql_stat_evictions++;
 	}
 	s->path[0] = '\0';
 	s->cwd[0]  = '\0';
@@ -383,6 +388,7 @@ static ttv3_sql_slot *ttv3_sql_cache_acquire(const char *db_path, int timeout_ms
 			if (exists && S_ISREG(st.st_mode) && s->dev == st.st_dev && s->ino == st.st_ino)
 			{
 				s->lru = ++ttv3_sql_lru_clock;
+				ttv3_sql_stat_hits++;
 				sqlite3_busy_timeout(s->db, timeout_ms);
 				return s;
 			}
@@ -445,6 +451,7 @@ static ttv3_sql_slot *ttv3_sql_cache_acquire(const char *db_path, int timeout_ms
 	snprintf(s->path, sizeof(s->path), "%s", db_path);
 	snprintf(s->cwd, sizeof(s->cwd), "%s", cwd);
 	s->lru = ++ttv3_sql_lru_clock;
+	ttv3_sql_stat_misses++;
 	return s;
 }
 
@@ -471,6 +478,7 @@ static int ttv3_try_fast_sqlite(const char *command, char **out_data, size_t *ou
 	ttv3_sb_init(&sql);
 	if (!ttv3_parse_sqlite_cmd(command, &timeout_ms, sep, sizeof(sep), db_path, sizeof(db_path), &sql))
 	{
+		ttv3_sql_stat_fallbacks++;
 		ttv3_sb_free(&sql);
 		return 0;
 	}
@@ -478,6 +486,7 @@ static int ttv3_try_fast_sqlite(const char *command, char **out_data, size_t *ou
 	slot = ttv3_sql_cache_acquire(db_path, timeout_ms);
 	if (!slot)
 	{
+		ttv3_sql_stat_fallbacks++;
 		ttv3_sb_free(&sql);
 		return 0;
 	}
@@ -601,6 +610,7 @@ static int ttv3_try_fast_sqlite(const char *command, char **out_data, size_t *ou
 		ttv3_sql_slot_close(slot);
 		if (!wrote_outside_txn || out.oom)
 		{
+			ttv3_sql_stat_fallbacks++;
 			ttv3_sb_free(&out);
 			return 0;
 		}
@@ -611,6 +621,7 @@ static int ttv3_try_fast_sqlite(const char *command, char **out_data, size_t *ou
 		ttv3_sb_append_str(&out, "__ttv3_rc__=1\n");
 		if (out.oom)
 		{
+			ttv3_sql_stat_fallbacks++;
 			ttv3_sb_free(&out);
 			return 0;
 		}
@@ -632,6 +643,7 @@ static int ttv3_try_fast_sqlite(const char *command, char **out_data, size_t *ou
 	ttv3_sb_append_str(&out, "__ttv3_rc__=0\n");
 	if (out.oom)
 	{
+		ttv3_sql_stat_fallbacks++;
 		ttv3_sb_free(&out);
 		return 0;
 	}
@@ -639,8 +651,36 @@ static int ttv3_try_fast_sqlite(const char *command, char **out_data, size_t *ou
 	*out_len  = out.len;
 	return 1;
 }
+
+void ttv3_fast_sqlite_stats(long long *hits, long long *misses, long long *fallbacks, long long *evictions, int *active_slots)
+{
+	int i, slots = 0;
+
+	for (i = 0 ; i < TTV3_SQL_CACHE_SLOTS ; i++)
+	{
+		if (ttv3_sql_cache[i].db)
+		{
+			slots++;
+		}
+	}
+
+	if (hits)         *hits         = ttv3_sql_stat_hits;
+	if (misses)       *misses       = ttv3_sql_stat_misses;
+	if (fallbacks)    *fallbacks    = ttv3_sql_stat_fallbacks;
+	if (evictions)    *evictions    = ttv3_sql_stat_evictions;
+	if (active_slots) *active_slots = slots;
+}
 #else
 static void ttv3_fast_sqlite_flush_all(void) {}
+
+void ttv3_fast_sqlite_stats(long long *hits, long long *misses, long long *fallbacks, long long *evictions, int *active_slots)
+{
+	if (hits)         *hits         = 0;
+	if (misses)       *misses       = 0;
+	if (fallbacks)    *fallbacks    = 0;
+	if (evictions)    *evictions    = 0;
+	if (active_slots) *active_slots = 0;
+}
 #endif
 
 DO_COMMAND(do_run)

@@ -27,6 +27,11 @@
 
 #include <limits.h>
 
+// ttv3 patch: identifies the build with 64-bit #INFO MEMORY formatting
+// and TTV3_FAST_SQLITE diagnostic counters.
+
+__attribute__((used)) static const char ttv3_patch_marker_diag[] = "TTV3-PATCH diag-counters 1";
+
 extern char **environ;
 
 struct listroot *init_list(struct session *ses, int type, int size)
@@ -1593,7 +1598,7 @@ DO_COMMAND(do_info)
 						used += gtd->memory->stack[index]->len;
 					}
 
-					tintin_printf2(ses, "#INFO MEMORY: STACK SIZE: %d", quan);
+					tintin_printf2(ses, "#INFO MEMORY: STACK SIZE: %lld", quan);
 
 					tintin_printf2(ses, "#INFO MEMORY: STACK  MAX: %d", gtd->memory->stack_max);
 					tintin_printf2(ses, "#INFO MEMORY: STACK  CAP: %d", gtd->memory->stack_cap);
@@ -1616,7 +1621,7 @@ DO_COMMAND(do_info)
 
 						if (!HAS_BIT(str_ptr->flags, STR_FLAG_FREE) && str_ptr->max != NAME_SIZE + 1 && strlen(get_str_str(str_ptr)) != str_ptr->len)
 						{
-							tintin_printf2(ses, "#ERROR: index %d len = %d/%d max = %d flags = %d (%s)", index, strlen(get_str_str(str_ptr)), str_ptr->len, str_ptr->max, str_ptr->flags, get_str_str(str_ptr));
+							tintin_printf2(ses, "#ERROR: index %d len = %zu/%d max = %d flags = %d (%s)", index, strlen(get_str_str(str_ptr)), str_ptr->len, str_ptr->max, str_ptr->flags, get_str_str(str_ptr));
 						}
 
 						if (!HAS_BIT(str_ptr->flags, STR_FLAG_FREE))
@@ -1627,8 +1632,8 @@ DO_COMMAND(do_info)
 						}
 					}
 
-					tintin_printf2(ses, "#INFO MEMORY: ALLOC SIZE: %d", quan);
-					tintin_printf2(ses, "#INFO MEMORY: ALLOC USED: %d", used);
+					tintin_printf2(ses, "#INFO MEMORY: ALLOC SIZE: %lld", quan);
+					tintin_printf2(ses, "#INFO MEMORY: ALLOC USED: %lld", used);
 
 					tintin_printf2(ses, "#INFO MEMORY: ALLOC  MAX: %d", gtd->memory->list_max);
 					tintin_printf2(ses, "#INFO MEMORY: ALLOC  LEN: %d", gtd->memory->list_len);
@@ -1658,7 +1663,7 @@ DO_COMMAND(do_info)
 						}
 					}
 
-					tintin_printf2(ses, "#INFO MEMORY: FREED SIZE: %d", quan);
+					tintin_printf2(ses, "#INFO MEMORY: FREED SIZE: %lld", quan);
 
 					tintin_printf2(ses, "#INFO MEMORY: FREED  MAX: %d", gtd->memory->free_max);
 					tintin_printf2(ses, "#INFO MEMORY: FREED  LEN: %d", gtd->memory->free_len);
@@ -1678,10 +1683,21 @@ DO_COMMAND(do_info)
 						quan += NAME_SIZE;
 					}
 
-					tintin_printf2(ses, "#INFO MEMORY: DEBUG SIZE: %d", quan);
+					tintin_printf2(ses, "#INFO MEMORY: DEBUG SIZE: %lld", quan);
 
 					tintin_printf2(ses, "#INFO MEMORY: DEBUG  MAX: %d", gtd->memory->debug_max);
 					tintin_printf2(ses, "#INFO MEMORY: DEBUG  LEN: %d", gtd->memory->debug_len);
+
+					{
+						long long sql_hits = 0, sql_misses = 0, sql_fallbacks = 0, sql_evictions = 0;
+						int sql_slots = 0;
+
+						ttv3_fast_sqlite_stats(&sql_hits, &sql_misses, &sql_fallbacks, &sql_evictions, &sql_slots);
+
+						tintin_printf2(ses, "");
+						tintin_printf2(ses, "#INFO MEMORY: FAST SQLITE: HITS %lld MISSES %lld FALLBACKS %lld EVICTIONS %lld SLOTS %d",
+							sql_hits, sql_misses, sql_fallbacks, sql_evictions, sql_slots);
+					}
 				}
 				break;
 

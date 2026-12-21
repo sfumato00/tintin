@@ -2838,6 +2838,7 @@ extern int substitute_color(char *input, char *output, int colors);
 #define __SYSTEM_H__
 
 extern DO_COMMAND(do_suspend);
+extern void ttv3_fast_sqlite_stats(long long *hits, long long *misses, long long *fallbacks, long long *evictions, int *active_slots);
 
 #endif
 
