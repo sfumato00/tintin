@@ -716,21 +716,62 @@ char *get_arg_in_braces(struct session *ses, char *string, char *result, int fla
 char *sub_arg_in_braces(struct session *ses, char *string, char *result, int flag, int sub)
 {
 	char *buffer;
+	size_t len;
 
 	if (*string == 0)
 	{
 		*result = 0;
-		
+
 		return string;
 	}
 
 	push_call("sub_arg_in_braces(%p,%p,%p,%d,%d)",ses,string,result,flag,sub);
 
-	buffer = str_alloc_stack(strlen(string) * 2);
+	len = strlen(string);
+
+	if (len >= BUFFER_SIZE)
+	{
+		buffer = str_alloc((int) len);
+
+		string = get_arg_in_braces(ses, string, buffer, flag);
+
+		substitute(ses, buffer, result, sub);
+
+		str_free(buffer);
+	}
+	else
+	{
+		buffer = str_alloc_stack(0);
+
+		string = get_arg_in_braces(ses, string, buffer, flag);
+
+		substitute(ses, buffer, result, sub);
+	}
+
+	pop_call();
+	return string;
+}
+
+char *sub_arg_in_braces_str(struct session *ses, char *string, char **result, int flag, int sub)
+{
+	char *buffer;
+
+	if (*string == 0)
+	{
+		str_cpy(result, "");
+
+		return string;
+	}
+
+	push_call("sub_arg_in_braces_str(%p,%p,%p,%d,%d)",ses,string,result,flag,sub);
+
+	buffer = str_alloc((int) strlen(string));
 
 	string = get_arg_in_braces(ses, string, buffer, flag);
 
-	substitute(ses, buffer, result, sub);
+	substitute_str(ses, buffer, result, sub);
+
+	str_free(buffer);
 
 	pop_call();
 	return string;

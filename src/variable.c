@@ -75,15 +75,15 @@ DO_COMMAND(do_variable)
 
 			return ses;
 		}
-		str = str_alloc_stack(strlen(arg));
+		str = str_dup("");
 
-		arg = sub_arg_in_braces(ses, arg, str, GET_ALL, SUB_VAR|SUB_FUN);
+		arg = sub_arg_in_braces_str(ses, arg, &str, GET_ALL, SUB_VAR|SUB_FUN);
 
 		node = set_nest_node(root, arg1, "%s", str);
 
 		while (*arg)
 		{
-			arg = sub_arg_in_braces(ses, arg, str, GET_ALL, SUB_VAR|SUB_FUN);
+			arg = sub_arg_in_braces_str(ses, arg, &str, GET_ALL, SUB_VAR|SUB_FUN);
 
 			if (*str)
 			{
@@ -94,6 +94,8 @@ DO_COMMAND(do_variable)
 		show_nest_node(node, &str, 1);
 
 		show_message(ses, LIST_VARIABLE, "#OK: VARIABLE {%s} HAS BEEN SET TO {%s}.", arg1, str);
+
+		str_free(str);
 	}
 	return ses;
 }
@@ -162,9 +164,9 @@ DO_COMMAND(do_local)
 	}
 	else
 	{
-		str = str_alloc_stack(strlen(arg));
+		str = str_dup("");
 
-		arg = sub_arg_in_braces(ses, arg, str, GET_ALL, SUB_VAR|SUB_FUN);
+		arg = sub_arg_in_braces_str(ses, arg, &str, GET_ALL, SUB_VAR|SUB_FUN);
 
 		DEL_BIT(gtd->flags, TINTIN_FLAG_LOCAL);
 
@@ -174,7 +176,7 @@ DO_COMMAND(do_local)
 
 		while (*arg)
 		{
-			arg = sub_arg_in_braces(ses, arg, str, GET_ALL, SUB_VAR|SUB_FUN);
+			arg = sub_arg_in_braces_str(ses, arg, &str, GET_ALL, SUB_VAR|SUB_FUN);
 
 			if (*str)
 			{
@@ -185,6 +187,8 @@ DO_COMMAND(do_local)
 		show_nest_node(node, &str, 1);
 
 		show_message(ses, LIST_VARIABLE, "#OK: LOCAL VARIABLE {%s} HAS BEEN SET TO {%s}.", arg1, str);
+
+		str_free(str);
 	}
 	return ses;
 }
@@ -252,11 +256,11 @@ DO_COMMAND(do_cat)
 			return ses;
 		}
 
-		str = str_alloc_stack(strlen(arg));
+		str = str_dup("");
 
 		do
 		{
-			arg = sub_arg_in_braces(ses, arg, str, GET_ALL, SUB_VAR|SUB_FUN);
+			arg = sub_arg_in_braces_str(ses, arg, &str, GET_ALL, SUB_VAR|SUB_FUN);
 
 			node = add_nest_node_ses(ses, arg1, "%s", str);
 		}
@@ -265,6 +269,8 @@ DO_COMMAND(do_cat)
 		show_nest_node(node, &str, 1);
 
 		show_message(ses, LIST_VARIABLE, "#CAT: VARIABLE {%s} HAS BEEN SET TO {%s}.", arg1, str);
+
+		str_free(str);
 	}
 	return ses;
 }

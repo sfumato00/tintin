@@ -2426,6 +2426,7 @@ extern void init_memory(void);
 
 extern struct str_data *get_str_ptr(char *str);
 extern char *get_str_str(struct str_data *str_ptr);
+extern struct str_data *str_ptr_realloc(struct str_data *str_ptr, int size);
 
 extern  int str_len(char *str);
 extern  int str_max(char *str);
@@ -2567,6 +2568,7 @@ extern char *get_arg_all(struct session *ses, char *string, char *result, int ve
 extern char *sub_arg_all(struct session *ses, char *string, char *result, int verbatim, int sub);
 extern char *get_arg_in_braces(struct session *ses, char *string, char *result, int flag);
 extern char *sub_arg_in_braces(struct session *ses, char *string, char *result, int flag, int sub);
+extern char *sub_arg_in_braces_str(struct session *ses, char *string, char **result, int flag, int sub);
 extern char *get_arg_with_spaces(struct session *ses, char *string, char *result, int flag);
 extern char *get_arg_stop_spaces(struct session *ses, char *string, char *result, int flag);
 extern char *sub_arg_stop_spaces(struct session *ses, char *string, char *result, int flag, int sub);
@@ -2937,6 +2939,8 @@ extern  int word_wrap_split(struct session *ses, char *textin, char *textout, in
 DO_COMMAND(do_regexp);
 
 extern int substitute(struct session *ses, char *string, char *result, int flags);
+extern int substitute_n(struct session *ses, char *string, char *result, size_t max_size, int flags);
+extern int substitute_str(struct session *ses, char *string, char **result, int flags);
 extern int match(struct session *ses, char *str, char *exp, int flags);
 extern int find(struct session *ses, char *str, char *exp, int sub, int flag);
 extern int regexp_compare(struct session *ses, pcre2_code *regex, char *str, char *exp, int option, int flag);

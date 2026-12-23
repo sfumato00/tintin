@@ -258,20 +258,15 @@ void resetforeachtoken(struct session *ses, struct scriptnode *token)
 {
 	char *str, *arg;
 
-	arg = malloc(MALLOC_SIZE);
-
-	if (arg == NULL)
-	{
-		arg = malloc(BUFFER_SIZE);
-	}
+	arg = str_dup("");
 
 	str = token->data->cpy;
 
-	str = sub_arg_in_braces(ses, str, arg, GET_ONE, SUB_VAR|SUB_FUN);
+	str = sub_arg_in_braces_str(ses, str, &arg, GET_ONE, SUB_VAR|SUB_FUN);
 
 	RESTRING(token->data->str, arg);
 
-	free(arg);
+	str_free(arg);
 
 	token->data->arg = token->data->str;
 }
@@ -285,9 +280,11 @@ void breakforeachtoken(struct scriptnode *token)
 
 void handlereturntoken(struct session *ses, struct scriptnode *token)
 {
-	char arg[BUFFER_SIZE];
+	char *arg;
 
-	substitute(ses, token->str, arg, SUB_VAR|SUB_FUN);
+	arg = str_dup("");
+
+	substitute_str(ses, token->str, &arg, SUB_VAR|SUB_FUN);
 
 	if (gtd->script_index == 0)
 	{
@@ -302,6 +299,8 @@ void handlereturntoken(struct session *ses, struct scriptnode *token)
 		SET_BIT(gtd->flags, TINTIN_FLAG_LOCAL);
 	}
 //	show_debug(ses, LIST_FUNCTION, NULL, COLOR_DEBUG "#DEBUG RETURN " COLOR_BRACE "{" COLOR_STRING "%s" COLOR_BRACE "}", arg);
+
+	str_free(arg);
 }
 
 void handleswitchtoken(struct session *ses, struct scriptnode *token)

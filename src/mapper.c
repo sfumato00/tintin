@@ -2693,11 +2693,11 @@ char *draw_room(struct session *ses, struct room_data *room, int line, int x, in
 	{
 		// experimental
 
-		substitute(ses, room->symbol, buf, SUB_VAR|SUB_FUN|SUB_COL);
+		substitute_n(ses, room->symbol, buf, sizeof(buf), SUB_VAR|SUB_FUN|SUB_COL);
 
 		symsize = strip_color_strlen(ses, buf);
 
-		substitute(ses, buf, room_symbol, SUB_ESC);
+		substitute_n(ses, buf, room_symbol, sizeof(room_symbol), SUB_ESC);
 
 		if (is_color_code(room->symbol))
 		{

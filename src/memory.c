@@ -646,7 +646,7 @@ char *str_alloc_stack(int size)
 		str_ptr = gtd->memory->stack[gtd->memory->stack_len++];
 	}
 
-	if (str_ptr->max < size)
+	if (str_ptr->max <= size)
 	{
 		str_ptr = str_ptr_realloc(str_ptr, size);
 	}

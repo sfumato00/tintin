@@ -384,11 +384,13 @@ void print_lines(struct session *ses, int flags, char *color, char *format, ...)
 
 	if (flags)
 	{
-		str_buf = str_alloc_stack(strlen(buffer) * 2);
+		str_buf = str_dup("");
 
-		substitute(ses, buffer, str_buf, flags);
+		substitute_str(ses, buffer, &str_buf, flags);
 
 		show_lines(ses, color, str_buf);
+
+		str_free(str_buf);
 	}
 	else
 	{

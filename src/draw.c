@@ -2204,7 +2204,7 @@ DO_DRAW(draw_table_grid)
 
 	if (*arg3)
 	{
-		substitute(ses, arg3, row_color, SUB_COL|SUB_LIT|SUB_ESC);
+		substitute_n(ses, arg3, row_color, sizeof(row_color), SUB_COL|SUB_LIT|SUB_ESC);
 	}
 	else
 	{
