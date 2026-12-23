@@ -28,6 +28,11 @@
 #include "tintin.h"
 
 #include <signal.h>
+#include <sys/mman.h>
+
+#ifndef MAP_ANONYMOUS
+#define MAP_ANONYMOUS MAP_ANON
+#endif
 
 #ifdef HAVE_SYS_STAT_H
 #include <sys/stat.h>
@@ -41,6 +46,10 @@
 
 __attribute__((used)) static const char ttv3_patch_marker_crash_obs[] = "TTV3-PATCH crash-observability 1";
 
+// ttv3 patch: identifies the build that clears per-session LIST_FLAG_IGNORE in syserr_fatal and installs a sigaltstack.
+
+__attribute__((used)) static const char ttv3_patch_marker_crash_obs_altstack[] = "TTV3-PATCH crash-obs-altstack 1";
+
 /*************** globals ******************/
 
 struct session *gts;
@@ -49,6 +58,69 @@ struct tintin_data *gtd;
 static volatile sig_atomic_t ttv3_pending_fatal_sig = 0;
 static volatile sig_atomic_t ttv3_pending_usr_mask = 0;
 static volatile sig_atomic_t ttv3_in_fatal = 0;
+static int ttv3_altstack_ready = 0;
+
+static void ttv3_init_altstack(void)
+{
+	size_t alt_sz = 512 * 1024;
+	void *mem;
+	stack_t ss;
+
+#ifdef SIGSTKSZ
+	{
+		long sys_ss = (long) SIGSTKSZ;
+
+		if (sys_ss > 0 && (size_t) sys_ss > alt_sz)
+		{
+			alt_sz = (size_t) sys_ss;
+		}
+	}
+#endif
+
+	mem = mmap(NULL, alt_sz, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+	if (mem != MAP_FAILED)
+	{
+		ss.ss_sp    = mem;
+		ss.ss_size  = alt_sz;
+		ss.ss_flags = 0;
+
+		if (sigaltstack(&ss, NULL) == 0)
+		{
+			ttv3_altstack_ready = 1;
+		}
+		else
+		{
+			munmap(mem, alt_sz);
+		}
+	}
+
+#if defined(__GLIBC__) || defined(__APPLE__)
+	{
+		void *warm[4];
+		(void) backtrace(warm, 4);
+	}
+#endif
+}
+
+static void ttv3_clear_event_ignore(void)
+{
+	struct session *ses_ptr;
+	int guard = 0;
+
+	if (gtd && gtd->level)
+	{
+		gtd->level->ignore = 0;
+	}
+
+	for (ses_ptr = gts ; ses_ptr && guard < 1024 ; ses_ptr = ses_ptr->next, guard++)
+	{
+		if (ses_ptr->list[LIST_EVENT])
+		{
+			DEL_BIT(ses_ptr->list[LIST_EVENT]->flags, LIST_FLAG_IGNORE);
+		}
+	}
+}
 
 static void ttv3_write_stderr_str(const char *s)
 {
@@ -345,6 +417,7 @@ void ttv3_poll_pending_signals(void)
 int main(int argc, char **argv)
 {
 	int c, i = 0, greeting = 0;
+	int fatal_flags, async_flags;
 
 	char arg[BUFFER_SIZE];
 
@@ -352,40 +425,45 @@ int main(int argc, char **argv)
 		SOCKSinit(argv[0]);
 	#endif
 
-	if (ttv3_install_signal(SIGTERM, trap_async_handler, SA_RESTART) == -1)
+	ttv3_init_altstack();
+
+	fatal_flags = ttv3_altstack_ready ? SA_ONSTACK : 0;
+	async_flags = SA_RESTART | (ttv3_altstack_ready ? SA_ONSTACK : 0);
+
+	if (ttv3_install_signal(SIGTERM, trap_async_handler, async_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGTERM");
 	}
 
-	if (ttv3_install_signal(SIGSEGV, trap_handler, 0) == -1)
+	if (ttv3_install_signal(SIGSEGV, trap_handler, fatal_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGSEGV");
 	}
 
-	if (ttv3_install_signal(SIGHUP, trap_async_handler, SA_RESTART) == -1)
+	if (ttv3_install_signal(SIGHUP, trap_async_handler, async_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGHUP");
 	}
 
-	if (ttv3_install_signal(SIGABRT, abort_handler, 0) == -1)
+	if (ttv3_install_signal(SIGABRT, abort_handler, fatal_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGABRT");
 	}
 
-	if (ttv3_install_signal(SIGFPE, fpe_handler, 0) == -1)
+	if (ttv3_install_signal(SIGFPE, fpe_handler, fatal_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGFPE");
 	}
 
 #ifdef SIGBUS
-	if (ttv3_install_signal(SIGBUS, bus_handler, 0) == -1)
+	if (ttv3_install_signal(SIGBUS, bus_handler, fatal_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGBUS");
 	}
 #endif
 
 #ifdef SIGILL
-	if (ttv3_install_signal(SIGILL, ill_handler, 0) == -1)
+	if (ttv3_install_signal(SIGILL, ill_handler, fatal_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGILL");
 	}
@@ -433,12 +511,12 @@ int main(int argc, char **argv)
 		syserr_fatal(-1, "signal SIGTTOU");
 	}
 */
-	if (ttv3_install_signal(SIGUSR1, usr_handler, SA_RESTART) == -1)
+	if (ttv3_install_signal(SIGUSR1, usr_handler, async_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGUSR1");
 	}
 
-	if (ttv3_install_signal(SIGUSR2, usr_handler, SA_RESTART) == -1)
+	if (ttv3_install_signal(SIGUSR2, usr_handler, async_flags) == -1)
 	{
 		syserr_fatal(-1, "signal SIGUSR2");
 	}
@@ -1060,19 +1138,13 @@ void syserr_fatal(int sig, char *msg)
 
 	if (gtd && gts)
 	{
-		if (gtd->level)
-		{
-			gtd->level->ignore = 0;
-		}
+		ttv3_clear_event_ignore();
 
 		if (sig == SIGHUP)
 		{
 			check_all_events(gts, SUB_SEC|EVENT_FLAG_SYSTEM, 0, 0, "SIGHUP");
 
-			if (gtd->level)
-			{
-				gtd->level->ignore = 0;
-			}
+			ttv3_clear_event_ignore();
 		}
 
 		check_all_events(NULL, SUB_SEC|EVENT_FLAG_SYSTEM, 0, 1, "SYSTEM CRASH", errstr);
